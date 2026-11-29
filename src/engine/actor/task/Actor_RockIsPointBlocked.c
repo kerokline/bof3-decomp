@@ -14,12 +14,12 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
     /* FAKE: retail homes the y probe argument in $a1. */
     FAKE_REG(s32, next_y, "a1");
 
-    xh = x >> 16;
-    yh = y >> 16;
+    xh = FIX_INT(x);
+    yh = FIX_INT(y);
     if (Actor_RockIsCellBlocked(xh, yh) & BYTE_MASK) {
         return 1;
     }
-    if (SELF(Actor)->vx != 0) {
+    if (SELF(Actor)->vel.x != 0) {
         if ((x & HALF_MASK) == 0) {
             goto fail;
         }
@@ -30,11 +30,11 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
                 return 1;
             }
         }
-        if (SELF(Actor)->vx <= 0) {
+        if (SELF(Actor)->vel.x <= 0) {
             goto fail;
         }
-        next_x = (s16)((x >> 16) + 1);
-        next_y = y >> 16;
+        next_x = (s16)(FIX_INT(x) + 1);
+        next_y = FIX_INT(y);
     } else {
         if ((y & HALF_MASK) == 0) {
             goto fail;
@@ -46,11 +46,11 @@ MATCH s32 Actor_RockIsPointBlocked(s32 x, s32 y) {
                 return 1;
             }
         }
-        if (SELF(Actor)->vy <= 0) {
+        if (SELF(Actor)->vel.y <= 0) {
             goto fail;
         }
-        next_x = x >> 16;
-        next_y = (s16)((y >> 16) + 1);
+        next_x = FIX_INT(x);
+        next_y = (s16)(FIX_INT(y) + 1);
     }
     if (Actor_RockIsCellBlocked(next_x, next_y) & BYTE_MASK) {
         return 1;

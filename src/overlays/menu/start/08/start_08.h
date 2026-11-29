@@ -236,7 +236,6 @@ extern NameEntryLabels D_801D0F00;
 extern u8              D_801ECDBC[][8][12]; /* name entry grid: pages of 8 rows by 12 cells */
 extern s16             D_80148508;          /* signed scalar view of the panel's x */
 extern u8              D_8014850E;          /* the panel's group */
-extern u8              D_8014850F;          /* the panel's group first entry */
 extern u8              D_80148510;          /* the panel's group cursor */
 extern s8              D_80148511;          /* signed scalar view of the panel's drawn cursor */
 extern u8*             D_80148524;
@@ -252,7 +251,6 @@ extern s16             D_8014859A;
 extern u16             D_801485BC;
 extern u16             D_801485BE;
 extern MenuPanelTask   g_CursorFramePanel; /* slot 19 of g_UIPanelTasks, the cursor frame */
-extern u8              D_801485DD;
 extern u8              D_801485E7;
 extern s16             D_80148628; /* the computed bar length; func_801D8188 stores it with sh at 0x801D81FC */
 extern u16             D_8014862A; /* the second bar length; func_801D8188 stores it with sh at 0x801D8210 */
@@ -561,7 +559,7 @@ void        func_801D8DC8(void);
 void        func_801D902C(void);
 void        func_801D90A8(void);
 void        func_801D9110(void);
-extern void Menu_SwapBytes3(u8* first, u8* second);
+extern void Menu_SwapBytes_801D933C(u8* first, u8* second);
 /* func_801D9350 */
 extern void Menu_PackSkills(void);
 /* func_801D970C */
@@ -582,7 +580,7 @@ void        Menu_RunPartyChange(void);
 void        Menu_ClosePartyScreen(void);
 /* func_801DAA68 */
 void        Menu_OpenFormationScreen(void);
-void        Menu_SwapBytes4(u8* first, u8* second);
+void        Menu_SwapBytes_801DAC08(u8* first, u8* second);
 extern void func_801DB510(void);
 void        func_801DB550(void);
 void        func_801DB5AC(void);
@@ -903,7 +901,7 @@ void                   func_801EA1F0(MenuPanelTask* task);
 
 /* Pick the party record the record index selects: record 0 is the saved
  * Character, any other is the Character copy inside the battle row. */
-static inline Character* Start_PickPartyRecord(s32 character_index, s32 record_index) {
+static inline Character* Menu_PickPartyRecord(s32 character_index, s32 record_index) {
     if ((record_index & BYTE_MASK) == 0) {
         return &g_Characters[character_index & BYTE_MASK];
     } else {

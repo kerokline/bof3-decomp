@@ -5,7 +5,7 @@ u32 D_801F2C00 = 84;
 
 /* Work-state handlers; func_801F30A8 enters the same table at its sixth entry (D_801F3F80). */
 static const Callback s_MarkerModeRoutines[8] = {
-    Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Scene_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
+    Actor_TrackFocus, func_801F2D18, func_801F2DAC, Area_ShrinkDisc, Area_ClearActor, func_801F30EC, Actor_Reveal, Actor_FreePaletteFades,
 };
 
 /* Variable-length script records; no reader names a field, so the block stays a byte array. */
@@ -98,7 +98,8 @@ static const Callback D_801F4908[2] = {
     func_801F3920,
 };
 
-MATCH s32 func_801F2C04(void) {
+/* func_801F2C04 */
+MATCH s32 Area_RunMarker(void) {
     SYS_DISPATCH_BYTE(s_MarkerModeRoutines, SELF(Actor)->header.mode);
 }
 
@@ -138,7 +139,7 @@ MATCH void Area_ShrinkDisc(void) {
 }
 
 /* func_801F2EE4 */
-MATCH void Scene_ClearActor(void) {
+MATCH void Area_ClearActor(void) {
     Actor_Clear();
 }
 
@@ -191,7 +192,7 @@ MATCH void func_801F3728(void) {
     value                         = work->pos.x.fixed;
     work->unk_04                  = flag;
     counter                       = &g_Game.current->u.field.unk_122;
-    value += work->vx;
+    value += work->vel.x;
     work->pos.x.fixed = value;
     *counter -= 2;
 }
@@ -204,7 +205,7 @@ MATCH void func_801F378C(void) {
         counter                         = (g_Game.current->u.field.unk_122 - 2);
         slot                            = SP_REF(Actor*, 0x44);
         g_Game.current->u.field.unk_122 = counter;
-        slot->pos.x.fixed += slot->vx;
+        slot->pos.x.fixed += slot->vel.x;
         return;
     }
     SP_REF(Actor*, 0x44)->unk_04 = 0;
@@ -233,7 +234,7 @@ MATCH void func_801F3844(void) {
     slot->tint.steps.delta.r      = -0x80;
     work                          = SELF(Actor);
     value                         = 0x2000;
-    work->vx                      = value;
+    work->vel.x                   = value;
     value                         = work->pos.x.fixed;
     work->unk_04                  = 1;
     base                          = g_CurrentActor;
@@ -266,7 +267,7 @@ MATCH void func_801F3920(void) {
         SELF(Actor)->unk_04           = 0;
         g_CurrentActor->unk_78        = 2;
     } else {
-        work->pos.x.fixed += work->vx;
+        work->pos.x.fixed += work->vel.x;
         g_CurrentActor->unk_7E -= 2;
     }
 }

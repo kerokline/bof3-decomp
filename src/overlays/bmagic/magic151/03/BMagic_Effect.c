@@ -746,10 +746,8 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
         g_ScratchPadVectors[3].vy = g_ScratchPadVectors[0].vy - band_height;
         g_ScratchPadVectors[3].vz = g_ScratchPadVectors[0].vz;
         setVector(&g_ScratchPadVectors[0], 0, FIXED_MUL(rsin(g_ScratchPad.cells.halves[7]), g_ScratchPad.cells.halves[0]), -(i << 6));
-        g_ScratchPadVectors[1].vx = 0;
-        g_ScratchPadVectors[1].vy = g_ScratchPadVectors[0].vy - band_height;
-        g_ScratchPadVectors[1].vz = -(i << 6);
-        prim                      = (POLY_G4*)g_GfxPrimCursor;
+        setVector(&g_ScratchPadVectors[1], 0, g_ScratchPadVectors[0].vy - band_height, -(i << 6));
+        prim = (POLY_G4*)g_GfxPrimCursor;
         SetPolyG4(prim);
         SetSemiTrans(prim, 1);
         setRGB0(prim, g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5], g_ScratchPad.cells.halves[5]);
@@ -829,7 +827,7 @@ MATCH void BMagic_AccessionDrawBand(s16 band_height, s16 radius, u16 jitter_mask
 MATCH void BMagic_AccessionGlowUpdate(void) {
     SYS_DISPATCH_BYTE(g_BMagicAccessionGlowStepRoutines, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
-        Effect_SetActorMatrix5();
+        Effect_SetActorMatrix_801F1DC0();
         BMagic_DrawGlowRingInner();
         BMagic_DrawGlowRingOuter();
         PopMatrix();
@@ -868,7 +866,7 @@ MATCH void BMagic_AccessionGlowGrow(void) {
 /* func_801F1D60 */
 #include "overlays/bmagic/shared/Effect_RiseUntilTimerZero.h"
 
-MATCH void Effect_SetActorMatrix5(void) {
+MATCH void Effect_SetActorMatrix_801F1DC0(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

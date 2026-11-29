@@ -10,15 +10,15 @@ MATCH void func_801F36B4(void) {
     slot = g_ScratchPad.cells.halves[0] = Actor_FindFreeField();
     if (slot != GAME_NONE) {
         Actor_SpawnFromRecord(D_801F43C0);
-        SELF(Actor)->vz                 = 8;
-        SELF(Actor)->vy                 = 0;
-        SELF(Actor)->vx                 = 0;
+        SELF(Actor)->vel.z              = 8;
+        SELF(Actor)->vel.y              = 0;
+        SELF(Actor)->vel.x              = 0;
         SELF(Actor)->timer              = 0x10;
-        SELF(Actor)->pos.z.part.integer = ((rand() % 30) - 6) << 5;
+        SELF(Actor)->pos.z.part.integer = (RANDOM_MOD(30) - 6) << 5;
         SELF(Actor)->unk_2B             = 1;
         do {
-            x = rand() % 14 + 0x10;
-            y = rand() % 25 + 0xB;
+            x = RANDOM_MOD(14) + 0x10;
+            y = RANDOM_MOD(25) + 0xB;
         } while (x - 0x15 < 5 && y - 0x10 < 5);
         SELF(Actor)->pos.x.fixed = x << 16;
         SELF(Actor)->pos.y.fixed = y << 16;

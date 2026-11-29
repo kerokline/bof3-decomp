@@ -106,7 +106,8 @@ MATCH void func_801FC8E4(void) {
 }
 
 /* Starts the scene script for the trigger cell at (x, y) in the current area; returns 1 when one starts. */
-MATCH s32 func_801FC91C(s32 x, s32 y) {
+/* func_801FC91C */
+MATCH s8 Scene_Scenario9TestStepTrigger(s32 x, s32 y) {
     if (LOHU(g_GameAreaId) == AREA_ID_WYNDIA_LOWER) {
         if (SYS_TestFlag(g_SceneFlags, 0x2E) && !SYS_TestFlag(g_SceneFlags, 0x38) && (u32)(x - TO_COORD(32)) <= TO_COORD_HALF(3) && (u32)(y - TO_COORD(65)) <= COORD_HALF) {
             Game_SetScriptActive();
@@ -261,14 +262,14 @@ MATCH s32 func_801FC91C(s32 x, s32 y) {
         }
     }
     if (LOHU(g_GameAreaId) == AREA_ID_ANGEL_TOWER_OUTSIDE && g_GameCellType == 0) {
-        if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)((y >> 16) - 0x40) < 5 && (u32)((x >> 16) - 0x22) < 4) {
+        if (SYS_TestFlag(g_SceneFlags, 0x20) && !SYS_TestFlag(g_SceneFlags, 0x21) && (u32)(FIX_INT(y) - 0x40) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             SYS_SetFlag(g_SceneFlags, 0x21);
             Game_SetScriptActive();
             g_ScenarioState.state_04 = 0xB;
             g_ScenarioState.step     = 0x1E;
             return 1;
         }
-        if ((u32)((y >> 16) - 0x3C) < 5 && (u32)((x >> 16) - 0x22) < 4) {
+        if ((u32)(FIX_INT(y) - 0x3C) < 5 && (u32)(FIX_INT(x) - 0x22) < 4) {
             g_ScratchPad.cells.bytes[0] = D_80145E98;
             if (g_ScratchPad.cells.bytes[0] != 5 && g_ScratchPad.cells.bytes[0] != 6 && g_ScratchPad.cells.bytes[0] != 4) {
                 if (D_80145F09 != CHAR_ID_GARR) {
@@ -293,7 +294,8 @@ MATCH s32 func_801FD278(void) {
     return 0;
 }
 
-MATCH s8 func_801FD280(s32 x, s32 y) {
+/* func_801FD280 */
+MATCH s8 Scene_Scenario9TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FE474, 14, D_801FE4BC);
 }
 

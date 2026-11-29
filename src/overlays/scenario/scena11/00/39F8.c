@@ -138,7 +138,8 @@ MATCH void func_801FAA24(void) {
     g_ScenarioState.state_04 = 5;
 }
 
-MATCH s32 func_801FAA74(s32 y) {
+/* func_801FAA74 */
+MATCH s8 Scene_Scenario11TestArriveTrigger(s32 y) {
     if (g_GameAreaId == AREA_ID_STEEL_BEACH_MAP) {
         if (SYS_TestFlag(g_SceneFlags, 0) == 0) {
             if (y <= TO_COORD(22)) {
@@ -170,7 +171,8 @@ MATCH s32 func_801FAB64(void) {
     return 0;
 }
 
-MATCH s32 func_801FAB6C(void) {
+/* func_801FAB6C */
+MATCH s8 Scene_Scenario11TestCellTrigger(void) {
     return -1;
 }
 
@@ -180,14 +182,14 @@ MATCH s32 func_801FAB6C(void) {
 
 #include "overlays/scenario/shared/Scene_JoinMomo.h"
 
-MATCH void Scene_JoinAdultNinaMomo2(void) {
+MATCH void Scene_JoinAdultNinaMomo_801FAC48(void) {
     SCENE_JOIN_ADULT_NINA_AND_MOMO();
 }
 
 /* func_801FAC94 */
 #include "overlays/scenario/shared/Scene_JoinMomoWithGarr.h"
 
-MATCH void Scene_JoinMomo2(void) {
+MATCH void Scene_JoinMomo_801FACD8(void) {
     SCENE_JOIN_MOMO();
 }
 

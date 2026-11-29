@@ -4,7 +4,8 @@
 __asm__(".include \"include/match/macro.inc\"\n");
 #endif
 
-MATCH void func_801EEC28(void) {
+/* func_801EEC28 */
+MATCH void BMagic_BonebreakTask(void) {
     StepRoutines3 handlers = D_801EEC04;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
@@ -120,7 +121,8 @@ MATCH void func_801EF2CC(void) {
     }
 }
 
-MATCH void func_801EF328(void) {
+/* func_801EF328 */
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -130,16 +132,18 @@ MATCH void func_801EF534(void) {
     SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 1, g_Self);
 }
 
-MATCH void func_801EF578(void) {
+/* func_801EF578 */
+MATCH void BMagic_BonebreakMoteRun(void) {
     SYS_DISPATCH_BYTE(D_801EFE08, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
-        func_801EF7FC();
-        func_801EFA48();
+        BMagic_BonebreakMoteDrawFan();
+        BMagic_BonebreakMoteDrawRing();
     }
 }
 
-MATCH void func_801EF600(void) {
+/* func_801EF600 */
+MATCH void BMagic_BonebreakMoteLaunch(void) {
     PartyMember* actor;
     PartyMember* work;
     s16*         radius_cell;
@@ -150,7 +154,7 @@ MATCH void func_801EF600(void) {
     count                     = SELF(PartyMember)->unk_09 - 1;
     SELF(PartyMember)->unk_09 = count;
     if (!(count & BYTE_MASK)) {
-        offset                 = rand() & 0x7;
+        offset                 = RANDOM_MASK(0x7);
         actor                  = g_BattleSelectedActor;
         work                   = SELF(PartyMember);
         work->pos.x.fixed      = actor->pos.x.fixed;
@@ -158,7 +162,7 @@ MATCH void func_801EF600(void) {
         COORD_INT(work->pos.z) = (s16)((u16)COORD_INT(actor->pos.z) + (offset << 5));
         radius_cell            = &g_ScratchPadHalves;
         *radius_cell           = 0xC0 - (offset << 4);
-        phase                  = rand() & 0x7;
+        phase                  = RANDOM_MASK(0x7);
         D_1F800004             = phase << 9;
         SELF(PartyMember)->pos.x.fixed += (rsin(phase << 9) * *radius_cell) >> 3;
         FAKE_BARRIER(); /* FAKE: keeps the angle load after the x update, as retail does. */
@@ -183,7 +187,8 @@ MATCH void func_801EF7A0(void) {
     }
 }
 
-MATCH void func_801EF7FC(void) {
+/* func_801EF7FC */
+MATCH void BMagic_BonebreakMoteDrawFan(void) {
     POLY_G3* prim;
     s32      tpage;
     s32      i;
@@ -223,7 +228,8 @@ MATCH void func_801EF7FC(void) {
 
 /* Draw the magic021 ring as sixteen shaded quads between two radii around the effect,
  * tinted on the inner edge by the timer and dark on the outer one. */
-MATCH void func_801EFA48(void) {
+/* func_801EFA48 */
+MATCH void BMagic_BonebreakMoteDrawRing(void) {
     POLY_G4* prim;
     s32      tpage;
     s32      i;

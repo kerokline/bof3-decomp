@@ -66,7 +66,8 @@ MATCH void BMagic_ChargeEnd(void) {
 
 #include "shared/Effect_PlayOnce.h"
 
-MATCH void func_801EF248(void) {
+/* func_801EF248 */
+MATCH void BMagic_RestTaskB(void) {
     StepRoutines4 table = D_801EEC14;
 
     SYS_DISPATCH_TASK(table.steps, 1, g_Self);
@@ -109,7 +110,7 @@ MATCH void BMagic_ChargeEnd_801EF594(void) {
     EFFECT_RESTORE_PALETTE_AND_RELEASE_ACTIVE();
 }
 
-MATCH void Effect_StartPlaying2(void) {
+MATCH void Effect_StartPlaying_801EF610(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -161,7 +162,7 @@ MATCH void BMagic_FlyingKickEnd(void) {
     }
 }
 
-MATCH void Effect_StartPlaying4(void) {
+MATCH void Effect_StartPlaying_801EF9B0(void) {
     u16* flags;
 
     BATTLE_RAISE_EFFECT_PLAYING();
@@ -291,7 +292,7 @@ MATCH void BMagic_ChargeLeadRestore(void) {
 }
 
 /* func_801EFEFC */
-MATCH void BMagic_ChargeLeadEnd(void) {
+MATCH void Effect_End(void) {
     Effect_Reset();
 }
 
@@ -673,7 +674,7 @@ MATCH void BMagic_FlyingKickImageFade(void) {
 }
 
 /* func_801F1230 */
-MATCH void BMagic_FlyingKickImageEnd(void) {
+MATCH void Effect_End_801F1230(void) {
     Effect_Reset();
 }
 

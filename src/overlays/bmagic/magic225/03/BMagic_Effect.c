@@ -6,10 +6,10 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 /* func_801EEC14 */
 MATCH void BMagic_TemptationUpdate(void) {
-    BMagicTemptationModeRoutines handlers = g_BMagicTemptationModeRoutines;
-    PartyMember*                 saved_task;
-    PartyMember*                 saved_battler;
-    u8                           i;
+    ModeRoutines4 handlers = g_BMagicTemptationModeRoutines;
+    PartyMember*  saved_task;
+    PartyMember*  saved_battler;
+    u8            i;
 
     SYS_DISPATCH_BYTE(handlers.modes, SELF(PartyMember)->header.mode);
 
@@ -238,9 +238,9 @@ MATCH void BMagic_TemptationDrawGlow(s32 x, s32 y, s32 radius, s32 color) {
     D_1F800000_WORD[0] = (s16)radius;
     D_1F800000_WORD[1] = (s16)radius + (s16)radius / 2;
     D_1F800000_WORD[3] = SELF(PartyMember)->unk_09 * 4;
-    D_1F800000_WORD[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK][0] * SELF(PartyMember)->unk_09;
-    D_1F800000_WORD[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK][1] * SELF(PartyMember)->unk_09;
-    D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK][2] * SELF(PartyMember)->unk_09;
+    D_1F800000_WORD[4] = g_BMagicTemptationGlowColors[color & BYTE_MASK].r * SELF(PartyMember)->unk_09;
+    D_1F800000_WORD[5] = g_BMagicTemptationGlowColors[color & BYTE_MASK].g * SELF(PartyMember)->unk_09;
+    D_1F800000_WORD[6] = g_BMagicTemptationGlowColors[color & BYTE_MASK].b * SELF(PartyMember)->unk_09;
     for (i = 0; (u32)(i & BYTE_MASK) < 32; i++) {
         prim = GFX_BeginPolyG3(1);
         setXY3(prim, x, y, x + FIXED_MUL(rsin((i & BYTE_MASK) << 7), D_1F800000_WORD[0]), y + FIXED_MUL(rcos((i & BYTE_MASK) << 7), D_1F800000_WORD[0]),
@@ -320,9 +320,9 @@ MATCH void BMagic_TemptationActorPlace(void) {
         work->pos.z.fixed         = caster->pos.z.fixed + TO_COORD(256);
         SELF(PartyMember)->unk_14 = ratan2(battler->pos.x.fixed - work->pos.x.fixed, battler->pos.y.fixed - work->pos.y.fixed);
         if (SELF(PartyMember)->param.unk_0B & 1) {
-            SELF(PartyMember)->unk_14 += rand() & 0xFF;
+            SELF(PartyMember)->unk_14 += RANDOM_MASK(0xFF);
         } else {
-            SELF(PartyMember)->unk_14 -= rand() & 0xFF;
+            SELF(PartyMember)->unk_14 -= RANDOM_MASK(0xFF);
         }
         SELF(PartyMember)->unk_25       = 0x1D;
         SELF(PartyMember)->unk_26       = 0x80;

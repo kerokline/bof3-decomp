@@ -10,7 +10,8 @@
 extern u8 D_801F341C[6336];
 extern u8 D_801F4CE4;
 
-void func_801F2C94(void);
+/* func_801F2C94 */
+void Area_TurnSpinEffect(void);
 void func_801F2D5C(s32* center, s32 radius);
 void func_801F2E04(s32* center, s32 radius, u16 angle, s32 offset_x, s32 offset_y);
 void func_801F300C(void);
@@ -23,5 +24,9 @@ void func_801F31C4(void);
 void func_801F3280(void);
 void func_801F32B8(void);
 void func_801F3338(void);
+/* func_801F2D1C */
+void Area_ClearActor(void);
+/* func_801F2D3C */
+void Area_ClearActor_801F2D3C(void);
 
 #endif

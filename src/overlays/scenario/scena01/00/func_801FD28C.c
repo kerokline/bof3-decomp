@@ -10,7 +10,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 /* Give the lead party member a field actor of type 6: claim a free slot and seed its row from the member. */
 MATCH void func_801FD28C(s32 variant){ACTOR_SEED_PARTY_SLOT(0, D_801FE280, 6, variant + 112)}
 
-MATCH void func_801FD444(void* record) {
+/* func_801FD444 */
+MATCH void Scene_Scenario1DispatchActor(void* record) {
     D_801FE308[((Actor*)record)->callback_index](record, &D_80144E90);
 }
 
@@ -166,9 +167,9 @@ MATCH s32 func_801FDA64(void) {
 }
 
 /* func_801FDA6C */
-MATCH s32 Scenario_TryStartPositionEvent(s32 x, s32 y) {
+MATCH s32 Scene_StartPositionEvent(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_HOUSE_BEFORE_NUE) {
-        if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)((y >> 16) - 6) < 2U) {
+        if (SYS_TestFlag(g_SceneFlags, 28) == 0 && x == TO_COORD_HALF(105) && (u32)(FIX_INT(y) - 6) < 2U) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0;
             g_ScenarioState.state_04 = 20;
@@ -202,7 +203,7 @@ MATCH s32 Scenario_TryStartPositionEvent(s32 x, s32 y) {
     }
     if (g_GameAreaId == AREA_ID_CEDAR_WOODS_BUNYAN_BEFORE_NUE) {
         if (SYS_TestFlag(g_SceneFlags, 6) == 0) {
-            if (x == TO_COORD_HALF(84) && (u32)((y >> 16) - 28) < 2U) {
+            if (x == TO_COORD_HALF(84) && (u32)(FIX_INT(y) - 28) < 2U) {
                 Game_SetScriptActive();
                 SND_SEPlay(0x202);
                 g_ScenarioState.state_04 = 21;
@@ -274,7 +275,8 @@ MATCH s32 Scenario_TryStartPositionEvent(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s8 func_801FE03C(s32 x, s32 y) {
+/* func_801FE03C */
+MATCH s8 Scene_Scenario1TestCellTrigger(s32 x, s32 y) {
     SCENE_PROBE_POSITION(D_801FE350, 2, D_801FE35C);
 }
 

@@ -24,7 +24,8 @@ MATCH void func_801EEC70(void) {
 
 /* Rolls the steal: the chance is the drop rate entry of the target enemy scaled by
  * the agility lead of the acting battler; a hit adds the item and clears the drop. */
-MATCH void func_801EECDC(void) {
+/* func_801EECDC */
+MATCH void BMagic_StealRoll(void) {
     s32 value;
     s32 active;
     s32 slot;
@@ -61,7 +62,7 @@ MATCH void func_801EECDC(void) {
     }
     value = g_BattleEnemyBattlers[slot - 3].drops[0].rate;
     value = D_801EF078[value] * scale;
-    if ((rand() & 0xFF) < value) {
+    if (RANDOM_MASK(0xFF) < value) {
         value = g_BattleEnemyBattlers[g_BattleTargetSelector - 3].drops[0].item;
         if (value != 0) {
             category = value >> 8;
@@ -84,7 +85,8 @@ MATCH void func_801EECDC(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-MATCH void func_801EEF58(void) {
+/* func_801EEF58 */
+MATCH void BMagic_PilferEndWhenIdle(void) {
     u16* flags;
 
     if (D_801EC2E4 == 0) {

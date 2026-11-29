@@ -119,7 +119,8 @@ MATCH void func_801FDFEC(void* entity) {
     actor->unk_7E = actor->unk_7E + 1;
 }
 
-MATCH s32 func_801FE024(s32 x, s32 y) {
+/* func_801FE024 */
+MATCH s8 Scene_Scenario15TestStepTrigger(s32 x, s32 y) {
     if (g_GameAreaId == AREA_ID_MYRIA_STATION_AFTER_SAMPLES) {
         if (g_GameCellType == 1) {
             if (SYS_TestFlag(g_SceneFlags, 1) == 0 && y > TO_COORD(71)) {
@@ -129,14 +130,14 @@ MATCH s32 func_801FE024(s32 x, s32 y) {
             }
         }
         if (g_GameCellType == 2) {
-            if (SYS_TestFlag(g_SceneEventFlags, 0x81) == 0 && (x >> 16) >= 45 && (u32)((y >> 16) - 120) < 8) {
+            if (SYS_TestFlag(g_SceneEventFlags, 0x81) == 0 && FIX_INT(x) >= 45 && (u32)(FIX_INT(y) - 120) < 8) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0;
             }
         }
     }
-    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM && g_GameCellType == 0 && x == TO_COORD(65) + COORD_HALF && (u32)((y >> 16) - 34) < 3) {
+    if (g_GameAreaId == AREA_ID_MYRIA_STATION_MYRIA_ROOM && g_GameCellType == 0 && x == TO_COORD(65) + COORD_HALF && (u32)(FIX_INT(y) - 34) < 3) {
         Game_SetScriptActive();
         g_ScenarioState.state_04 = 4;
         g_ScenarioState.step     = 0;
@@ -145,10 +146,11 @@ MATCH s32 func_801FE024(s32 x, s32 y) {
     return 0;
 }
 
-MATCH s32 func_801FE18C(s32 x, s32 y) {
+/* func_801FE18C */
+MATCH s8 Scene_Scenario15TestArriveTrigger(s32 x, s32 y) {
     if (g_GameAreaId == 0xAE) {
         if (SYS_TestFlag(g_SceneFlags, 2) == 0) {
-            if (x > 4456447 && (u32)((y >> 16) - 3) < 2) {
+            if (x > 4456447 && (u32)(FIX_INT(y) - 3) < 2) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0x14;
@@ -156,7 +158,7 @@ MATCH s32 func_801FE18C(s32 x, s32 y) {
             return 0;
         }
         if (SYS_TestFlag(g_SceneFlags, 4) == 0) {
-            if (x <= 5439488 && (u32)((y >> 16) - 0x2E) < 3) {
+            if (x <= 5439488 && (u32)(FIX_INT(y) - 0x2E) < 3) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0x1E;
@@ -164,14 +166,14 @@ MATCH s32 func_801FE18C(s32 x, s32 y) {
             return 0;
         }
         if (SYS_TestFlag(g_SceneFlags, 5) == 0) {
-            if (y <= 3801088 && (u32)((x >> 16) - 0x23) < 4) {
+            if (y <= 3801088 && (u32)(FIX_INT(x) - 0x23) < 4) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 3;
                 g_ScenarioState.step     = 0x28;
             }
             return 0;
         }
-        if (x == 3211264 && (u32)((y >> 16) - 0x27) < 2) {
+        if (x == 3211264 && (u32)(FIX_INT(y) - 0x27) < 2) {
             if (SYS_TestFlag(g_SceneFlags, 12) && SYS_TestFlag(g_SceneFlags, 14) && SYS_TestFlag(g_SceneFlags, 13) && SYS_TestFlag(g_SceneFlags, 15) && SYS_TestFlag(g_SceneFlags, 16)) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 5;

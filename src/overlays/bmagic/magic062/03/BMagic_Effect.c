@@ -7,7 +7,8 @@ __asm__(".include \"include/match/macro.inc\"\n");
 
 #include "overlays/bmagic/shared/Effect_DispatchMode.h"
 
-MATCH void func_801EEC94(void) {
+/* func_801EEC94 */
+MATCH void BMagic_CelerityStart(void) {
     PartyMember* actor;
     u16*         dst;
     u16*         src;
@@ -63,7 +64,8 @@ MATCH void Effect_NextStep(void) {
     BMagic_AdvanceEffectStep(2);
 }
 
-MATCH void func_801EF0C0(void) {
+/* func_801EF0C0 */
+MATCH void BMagic_CelerityApply(void) {
     s32          i;
     PartyMember* owner;
     u8           slot;
@@ -88,7 +90,8 @@ MATCH void func_801EF0C0(void) {
     }
 }
 
-MATCH void func_801EF2A0(void) {
+/* func_801EF2A0 */
+MATCH void BMagic_CelerityEnd(void) {
     u16* flags;
 
     if (SELF(PartyMember)->param.unk_0B == 0) {
@@ -154,9 +157,9 @@ MATCH void func_801EF678(void) {
     tpage = getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256);
     GFX_ADD_DITHERED_DRAW_MODE(BMAGIC_LAYER_BEHIND_BATTLERS, tpage);
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->unk_09 * 5;
-    g_ScratchPad.cells.halves[4] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[5] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
-    g_ScratchPad.cells.halves[6] = ((rand() & 3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[4] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[5] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
+    g_ScratchPad.cells.halves[6] = (RANDOM_MASK(3) + 3) * SELF(PartyMember)->unk_09;
     g_ScratchPadVectors[2].vx    = FIXED_MUL(rsin(0), 128U);
     g_ScratchPadVectors[2].vy    = FIXED_MUL(rcos(0), 128U);
     for (i = 1; i <= 16; i++) {

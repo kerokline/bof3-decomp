@@ -40,8 +40,8 @@ MATCH void func_801EEC70(void) {
 MATCH void func_801EEEB4(void) {
     SYS_DISPATCH_BYTE(D_801EF81C, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.flags != 0) {
-        func_801EF5C8();
-        func_801EF234();
+        BMagic_DreamBreathMotePushMatrix();
+        BMagic_DreamBreathMoteDraw();
         PopMatrix();
     }
 }
@@ -107,7 +107,8 @@ MATCH void func_801EF158(void) {
 
 /* Draw the magic048 ring as 32 shaded quads standing between two radii round the effect,
  * tinted at the outer edge by the timer; past a radius of 9 the outer edge flickers. */
-MATCH void func_801EF234(void) {
+/* func_801EF234 */
+MATCH void BMagic_DreamBreathMoteDraw(void) {
     POLY_G4* prim;
     long     depth;
     long     flag;
@@ -120,7 +121,7 @@ MATCH void func_801EF234(void) {
     g_ScratchPad.cells.halves[1] = SELF(PartyMember)->unk_09 * 4;
     g_ScratchPad.cells.halves[2] = SELF(PartyMember)->unk_09 * 6;
     if (SELF(PartyMember)->unk_09 >= 9) {
-        g_ScratchPad.cells.halves[2] += rand() & 0xF;
+        g_ScratchPad.cells.halves[2] += RANDOM_MASK(0xF);
     }
     g_ScratchPad.cells.halves[3] = SELF(PartyMember)->timer * 8;
     g_ScratchPad.cells.halves[4] = SELF(PartyMember)->timer * 4;
@@ -151,7 +152,8 @@ MATCH void func_801EF234(void) {
     }
 }
 
-MATCH void func_801EF5C8(void) {
+/* func_801EF5C8 */
+MATCH void BMagic_DreamBreathMotePushMatrix(void) {
     SVECTOR pos;
     SVECTOR rot;
     MATRIX  matrix;

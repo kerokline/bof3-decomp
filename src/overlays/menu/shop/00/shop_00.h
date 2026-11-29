@@ -103,7 +103,6 @@ enum {
     SAVE_WAIT_SCAN      = 25,
 };
 
-extern u8          g_SaveBuffer[];
 extern u8          D_80143BB4;
 extern s16         D_80148340;
 extern u8          D_80148355;
@@ -570,7 +569,7 @@ void func_801DE944(void);
 void func_801DEE20(void);
 void func_801DEE64(void);
 void func_801DF00C(s32 panel_x, s32 panel_y);
-void Menu_SwapBytes5(u8* first, u8* second);
+void Menu_SwapBytes_801DF464(u8* first, u8* second);
 s32  func_801DF478(void);
 void func_801DF6A8(void);
 void func_801DF90C(void);
@@ -594,7 +593,7 @@ void func_801E112C(MenuPanelTask* task);
 void func_801E1710(MenuPanelTask* task);
 /* func_801E1B80 */
 void Menu_RunAbilityStockSort(s32 cursor_row);
-void Menu_SwapBytes6(u8* first, u8* second);
+void Menu_SwapBytes_801E1BB8(u8* first, u8* second);
 /* func_801E1BCC */
 void Menu_PackAbilityStock(void);
 /* func_801E1C88 */

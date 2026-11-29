@@ -133,7 +133,8 @@ MATCH s32 func_801FC6C4(void) {
     return 0;
 }
 
-MATCH s8 func_801FC704(s32 entry_x, s32 entry_y) {
+/* func_801FC704 */
+MATCH s8 Scene_Scenario3TestStepTrigger(s32 entry_x, s32 entry_y) {
     /* kept: the LOHU halfword compare matches retail; the plain u16 lvalue adds four bytes. */
     switch (LOHU(g_GameAreaId)) {
         case AREA_ID_WYNDIA_LOWER:
@@ -258,7 +259,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
         if (entry_x != TO_COORD(10) + COORD_HALF) {
             return 0;
         }
-        if (((entry_y >> 16) - 36) >= 2U) {
+        if ((FIX_INT(entry_y) - 36) >= 2U) {
             return 0;
         }
         g_ScriptVars[1]          = 1;
@@ -266,7 +267,7 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
         g_ScenarioState.step     = 5;
         return Scene_ShowMessage(MSG_SCENA03_012);
     }
-    if (g_GameCellType == 3 && entry_y == TO_COORD(11) + COORD_HALF && ((entry_x >> 16) - 5) < 2U) {
+    if (g_GameCellType == 3 && entry_y == TO_COORD(11) + COORD_HALF && (FIX_INT(entry_x) - 5) < 2U) {
         if (SYS_TestFlag(g_SceneFlags, 0x1C) == 0) {
             Game_SetScriptActive();
             g_ScenarioState.step     = 0xF;
@@ -283,7 +284,8 @@ MATCH s8 func_801FCB4C(s32 entry_x, s32 entry_y) {
 
 #include "overlays/scenario/shared/Scene_ShowMessage.h"
 
-MATCH s32 func_801FCCDC(s32 x, s32 y) {
+/* func_801FCCDC */
+MATCH s8 Scene_Scenario3TestArriveTrigger(s32 x, s32 y) {
     if (MEM(u16, GAME_AREA_ID_ADDR) == AREA_ID_MOUNT_BOUMORE_SECOND) {
         return func_801FCD1C(x, y);
     }
@@ -293,7 +295,7 @@ MATCH s32 func_801FCCDC(s32 x, s32 y) {
 MATCH s8 func_801FCD1C(s32 x, s32 y) {
     if (SYS_TestFlag(g_SceneFlags, 30) == 0) {
         if (y == TO_COORD(73)) {
-            if (((x >> 16) - 14) < 4U) {
+            if ((FIX_INT(x) - 14) < 4U) {
                 Game_SetScriptActive();
                 g_ScenarioState.state_04 = 8;
                 g_ScenarioState.step     = 2;
@@ -306,7 +308,8 @@ MATCH s8 func_801FCD1C(s32 x, s32 y) {
 }
 
 /* needs: D_801FD030 and D_801FD038 declarations. */
-MATCH s32 func_801FCDB4(s32 entry_x, s32 entry_y) {
+/* func_801FCDB4 */
+MATCH s8 Scene_Scenario3TestCellTrigger(s32 entry_x, s32 entry_y) {
     s8  index;
     s32 result;
 

@@ -51,10 +51,10 @@ MATCH void func_801F2DE0(void) {
         do {
             address = column_offset << 3;
             col++;
-            slot_offset                       = address + offset;
-            address                           = address + base;
-            *(u32*)(D_80142CC4 + slot_offset) = offset + address;
-            *(u32*)(D_80142CC0 + slot_offset) = 0;
+            slot_offset                          = address + offset;
+            address                              = address + base;
+            *(u8**)(D_80142CC4 + slot_offset)    = (u8*)(offset + address);
+            *(u_long*)(D_80142CC0 + slot_offset) = 0;
             column_offset += 2;
         } while (col < 2);
         row++;
@@ -113,11 +113,11 @@ MATCH void func_801F2DE0(void) {
 
             /* This draw buffer's packet of the pair. */
             prim                      = (POLY_FT4*)(g_GfxBufferIndex * sizeof(POLY_FT4) + (u32)cells);
-            *(u32*)&prim->x0          = *(u32*)D_1F800034;
+            *(long*)&prim->x0         = *(long*)D_1F800034;
             g_ScratchPadVectors[1].vx = (ux = g_ScratchPadVectors[0].vx) + 0x80;
             D_1F80001C.vy = uy        = g_ScratchPadVectors[0].vy;
             corner                    = D_1F800010;
-            D_1F80001C.vz             = -(((*(s32*)corner << 16) >> 24) * 16);
+            D_1F80001C.vz             = -(((*(long*)corner << 16) >> 24) * 16);
             g_ScratchPadVectors[2].vx = ux;
             g_ScratchPadVectors[2].vy = uy + 0x80;
             g_ScratchPadVectors[2].vz = -(corner[2] * 16);

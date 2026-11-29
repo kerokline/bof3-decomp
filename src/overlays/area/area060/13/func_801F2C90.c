@@ -1,7 +1,9 @@
 #include "area060_13.h"
 
 /* Column `col` of the map bundle's per-cell shade words; index it by a row's first cell. */
-#define CELL_COLUMN(col) (MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (col))
+#define CELL_COLUMN(col)       (MEM_PTR(u32, MAP_BUNDLE_BASE + AREA_MAP_BUNDLE_SIZE) + (col))
+/* One cell's shade word: `high` in its two upper bytes and `low` in its two lower ones. */
+#define CELL_SHADES(high, low) (((high) << 24) | ((high) << 16) | ((low) << 8) | (low))
 
 /* The map reveal: the scrolling backdrop, the shade band and the cell rows around the target. */
 MATCH void func_801F2C90(void) {
@@ -100,8 +102,8 @@ MATCH void func_801F2C90(void) {
         y = g_AreaScrollTargetCoordY.part.integer;
         for (col = 0x2D; col < 0x31; col++) {
             width                               = AREA_MAP_BUNDLE->width;
-            CELL_COLUMN(col)[(y + 3) * width]   = 0x20202020;
-            CELL_COLUMN(col)[(y + row) * width] = ((((i + 1) / 2) + 0x20) << 24) | ((((i + 1) / 2) + 0x20) << 16) | (((i / 2) + 0x20) << 8) | ((i / 2) + 0x20);
+            CELL_COLUMN(col)[(y + 3) * width]   = CELL_SHADES(0x20, 0x20);
+            CELL_COLUMN(col)[(y + row) * width] = CELL_SHADES(((i + 1) / 2) + 0x20, (i / 2) + 0x20);
         }
     }
     for (i = 0; i < 14; i++) {
@@ -110,8 +112,8 @@ MATCH void func_801F2C90(void) {
         y = g_AreaScrollTargetCoordY.part.integer;
         for (col = 0x2D; col < 0x31; col++) {
             width                               = AREA_MAP_BUNDLE->width;
-            CELL_COLUMN(col)[(y - 3) * width]   = 0x20202020;
-            CELL_COLUMN(col)[(y - row) * width] = (((i / 2) + 0x20) << 24) | (((i / 2) + 0x20) << 16) | ((((i + 1) / 2) + 0x20) << 8) | (((i + 1) / 2) + 0x20);
+            CELL_COLUMN(col)[(y - 3) * width]   = CELL_SHADES(0x20, 0x20);
+            CELL_COLUMN(col)[(y - row) * width] = CELL_SHADES((i / 2) + 0x20, ((i + 1) / 2) + 0x20);
         }
     }
 }

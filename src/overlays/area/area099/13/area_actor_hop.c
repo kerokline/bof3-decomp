@@ -2,7 +2,8 @@
 #define FAKE_DECL_SELF_VOLATILE
 #include "area099_13.h"
 
-MATCH void func_801F2E9C(void) {
+/* func_801F2E9C */
+MATCH void Area_HopStart(void) {
     Actor* work;
 
     SELF(Actor)->timer        = 0;

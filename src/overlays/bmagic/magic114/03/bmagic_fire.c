@@ -115,7 +115,7 @@ static void BMagic_FireWhipDrawBeamOver(void);
 
 /* func_801EF7B8 */
 MATCH static void BMagic_DispatchEffectStepAt3(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 3), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 3), 2, g_Self);
 }
 
 MATCH static void func_801EF7FC(void) {

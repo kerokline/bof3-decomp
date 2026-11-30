@@ -19,12 +19,12 @@ MATCH static void BMagic_BoneDanceInit(void) {
     SELF(PartyMember)->header.mode += 1;
 }
 
-/* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepRoutines. */
+/* Runs the task step that header.step (byte 0x02) selects from g_BMagicBoneDanceTaskStepHandlers. */
 /* func_801EED2C */
 MATCH void BMagic_BoneDanceTaskUpdate(void) {
     StepHandlers4 table;
 
-    table = g_BMagicBoneDanceTaskStepRoutines;
+    table = g_BMagicBoneDanceTaskStepHandlers;
     SYS_DISPATCH_TASK(table.steps, 2, g_Self);
 }
 
@@ -107,12 +107,12 @@ MATCH static void BMagic_BoneDanceEnd(void) {
     Effect_Reset();
 }
 
-/* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeRoutines. */
+/* Runs the effect routine that header.mode (byte 0x01) selects from g_BMagicBoneDanceEffectModeHandlers. */
 /* func_801EF02C */
 MATCH void BMagic_BoneDanceEffectUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicBoneDanceEffectModeRoutines;
+    handlers = g_BMagicBoneDanceEffectModeHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 1, g_Self);
 }
 
@@ -121,7 +121,7 @@ MATCH void BMagic_BoneDanceEffectUpdate(void) {
 MATCH void BMagic_BoneDanceBoneUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers  = g_BMagicBoneDanceBoneStepRoutines;
+    handlers  = g_BMagicBoneDanceBoneStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if (SELF(PartyMember)->header.flags & 0x1) {
@@ -210,12 +210,12 @@ MATCH static void BMagic_BoneDanceBoneEnd(void) {
     Effect_Reset();
 }
 
-/* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepRoutines. */
+/* Runs the shake step that header.step selects from g_BMagicBoneDanceShakeStepHandlers. */
 /* func_801EF55C */
 MATCH void BMagic_BoneDanceShakeUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers = g_BMagicBoneDanceShakeStepRoutines;
+    handlers = g_BMagicBoneDanceShakeStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 
@@ -301,7 +301,7 @@ MATCH static void Effect_End_801EF81C(void) {
 MATCH void BMagic_BoneDanceGroundUpdate(void) {
     StepHandlers3 handlers;
 
-    handlers  = g_BMagicBoneDanceGroundStepRoutines;
+    handlers  = g_BMagicBoneDanceGroundStepHandlers;
     g_Scripts = BMAGIC_SCRIPT_TABLE;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
     if ((SELF(PartyMember)->header.flags & 0x1) && (g_BattleEffectBattler->timer == 0)) {

@@ -66,7 +66,7 @@ MATCH static void BMagic_TsunamiRings(void) {
 
 /* func_801EEF00 */
 MATCH static void BMagic_TsunamiWaveRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicTsunamiWaveHandlers, SELF(PartyMember)->header.step);
     if (BATTLE_ACTIVE_WORK->param.tick != 0xFF) {
         BMAGIC_DRAW_IN_ACTOR_MATRIX(BMagic_TsunamiWaveDraw);
     }
@@ -237,7 +237,7 @@ static void BMagic_TsunamiRingDrawQuads(void);
 
 /* func_801EF834 */
 MATCH static void BMagic_DispatchEffectStepAt7(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 7), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 7), 2, g_Self);
 }
 
 MATCH static void func_801EF878(void) {

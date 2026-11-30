@@ -98,7 +98,7 @@ static void BMagic_SiroccoDrawSphere(void);
 
 /* func_801EF0E0 */
 MATCH static void BMagic_SiroccoWhirl(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoWhirlHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EFA54();
         BMagic_SiroccoDrawRing();
@@ -360,7 +360,7 @@ MATCH static void BMagic_SiroccoDrawRing(void) {
 /* func_801F020C */
 MATCH static void BMagic_SiroccoBurst(void) {
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
-    SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSiroccoBurstHandlers, SELF(PartyMember)->header.step);
     GFX_AddDitheredDrawMode(GFX_LAYER_BATTLE_SCENE, getTPage(TPAGE_DEPTH_4BIT, TPAGE_ABR_ADD, 320, 256));
 }
 

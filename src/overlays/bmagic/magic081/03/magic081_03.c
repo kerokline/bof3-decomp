@@ -2,7 +2,7 @@
 #include "magic081_03.h"
 
 MATCH void BMagic_UpdateRottenBreath(void) {
-    StepHandlers4 handlers = g_BMagicRottenBreathStepRoutines;
+    StepHandlers4 handlers = g_BMagicRottenBreathStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -163,7 +163,7 @@ MATCH static void BMagic_RottenBreathAimRun(void) {
 MATCH void BMagic_RottenBreathMoteRun(void) {
     StepHandlers4 handlers;
 
-    handlers = g_BMagicRottenBreathMoteStepRoutines;
+    handlers = g_BMagicRottenBreathMoteStepHandlers;
     SYS_DISPATCH_TASK(handlers.steps, 2, g_Self);
 }
 

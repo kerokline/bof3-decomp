@@ -59,7 +59,7 @@ MATCH static void BMagic_MagicBallInit(void) {
 
 /* func_801EEE7C */
 MATCH static void BMagic_MagicBallCoreUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicMagicBallCoreStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMagicBallCoreStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         switch (SELF(PartyMember)->header.step) {
             /* FAKE: retail compare tree needs a third case below 2 on the default body; the bytes do not say which step. */
@@ -195,7 +195,7 @@ MATCH static void BMagic_MagicBallCoreFade(void) {
 
 /* func_801EF518 */
 MATCH static void BMagic_MagicBallTrailUpdate(void) {
-    g_BMagicMagicBallTrailStepRoutines[SELF(PartyMember)->header.step]();
+    g_BMagicMagicBallTrailStepHandlers[SELF(PartyMember)->header.step]();
     if (SELF(PartyMember)->header.flags & SELF(PartyMember)->header.step) {
         Battle_ProjectRange();
         BMagic_MagicBallDrawTrail();

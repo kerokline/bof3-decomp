@@ -63,7 +63,7 @@ MATCH static void func_801EEC5C(void) {
 #include "overlays/bmagic/shared/BMagic_DispatchEffectMode.h"
 
 MATCH static void BMagic_UpdateDragonBreath(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         if ((g_FrameCount & 0x7) == 0) {
             SELF(PartyMember)->unk_5D = RANDOM_MASK(1);

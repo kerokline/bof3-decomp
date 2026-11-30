@@ -84,7 +84,7 @@ static void BMagic_TempestFlashDraw(void);
 static void BMagic_TempestGustDraw(void);
 
 MATCH static void func_801EF050(void) {
-    SYS_DISPATCH_TASK(g_BMagicEffectModeRoutines + 1, 2, g_Self);
+    SYS_DISPATCH_TASK(g_BMagicEffectModeHandlers + 1, 2, g_Self);
     if (SELF(PartyMember)->header.flags != 0) {
         BMagic_TempestFlashDraw();
     }

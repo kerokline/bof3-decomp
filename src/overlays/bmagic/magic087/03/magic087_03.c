@@ -61,7 +61,7 @@ MATCH static void func_801EED04(void) {
 
 /* func_801EF0EC */
 MATCH static void BMagic_SilenceChildPhase(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 1), 2, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 1), 2, g_Self);
 }
 
 /* func_801EF130 */
@@ -223,12 +223,12 @@ MATCH static void BMagic_SilenceDrawColumn(s32 phase) {
 
 /* func_801EF958 */
 MATCH static void BMagic_DispatchEffectModeAt6(void) {
-    SYS_DISPATCH_TASK((g_BMagicEffectModeRoutines + 6), 1, g_Self);
+    SYS_DISPATCH_TASK((g_BMagicEffectModeHandlers + 6), 1, g_Self);
 }
 
 /* func_801EF99C */
 MATCH static void BMagic_SilenceOrbitRun(void) {
-    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicSilenceOrbitHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0) {
         if (SELF(PartyMember)->header.step != 0 && SELF(PartyMember)->header.step != 3) {
             func_801EFF50();

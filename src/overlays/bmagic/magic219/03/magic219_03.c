@@ -5,7 +5,7 @@ static void BMagic_DispatchEffectMode(void);
 
 /* func_801EEC14 */
 MATCH void BMagic_MagmaBreathTask(void) {
-    StepHandlers4 handlers = g_BMagicMagmaBreathStepRoutines;
+    StepHandlers4 handlers = g_BMagicMagmaBreathStepHandlers;
     PartyMember*  saved_task;
     PartyMember*  saved_battler;
     u8            i;
@@ -83,7 +83,7 @@ MATCH static void func_801EEF54(void) {
 /* func_801EF068 */
 MATCH static void BMagic_MagmaBreathRecordRun(void) {
     g_Scripts = BMAGIC_SCRIPT_TABLE;
-    SYS_DISPATCH_BYTE(g_BMagicMagmaBreathRecordRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicMagmaBreathRecordHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Area_AddGridActor();
         Effect_SetActiveActorMatrix();

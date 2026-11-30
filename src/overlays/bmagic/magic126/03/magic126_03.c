@@ -71,7 +71,7 @@ MATCH static void BMagic_ShadowBreathInit(void) {
 
 /* func_801EEF14 */
 MATCH static void BMagic_ShadowBreathGlowUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShadowBreathGlowStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShadowBreathGlowStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Effect_SetActorMatrix();
         BMagic_DrawGlowRingOuter();
@@ -215,7 +215,7 @@ MATCH static void BMagic_DrawGlowRingInner(void) {
 
 /* func_801EFAF4 */
 MATCH static void BMagic_ShadowBreathPillarUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShadowBreathPillarStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShadowBreathPillarStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_ShadowBreathDrawPillar();
@@ -302,7 +302,7 @@ MATCH static void BMagic_ShadowBreathDrawPillar(void) {
 
 /* func_801F01C0 */
 MATCH static void BMagic_ShadowBreathOrbUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShadowBreathOrbStepRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShadowBreathOrbStepHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         Battle_ProjectRange();
         BMagic_ShadowBreathDrawOrb();
@@ -432,12 +432,12 @@ MATCH static void BMagic_ShadowBreathDrawOrb(void) {
 
 /* func_801F091C */
 MATCH static void BMagic_ShadowBreathMoteDispatch(void) {
-    SYS_DISPATCH_TASK(g_BMagicShadowBreathMoteModeRoutines, 1, g_BMagicShadowBreathMote);
+    SYS_DISPATCH_TASK(g_BMagicShadowBreathMoteModeHandlers, 1, g_BMagicShadowBreathMote);
 }
 
 /* func_801F0960 */
 MATCH static void BMagic_ShadowBreathMoteUpdate(void) {
-    SYS_DISPATCH_BYTE(g_BMagicShadowBreathMoteStepRoutines, g_BMagicShadowBreathMote->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicShadowBreathMoteStepHandlers, g_BMagicShadowBreathMote->header.step);
     if (g_BMagicShadowBreathMote->header.flags != 0 && g_BMagicShadowBreathMote->header.step != 0) {
         BMagic_ShadowBreathMoteProject();
         BMagic_DrawMote();

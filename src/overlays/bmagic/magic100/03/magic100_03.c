@@ -61,7 +61,7 @@ static void BMagic_CycloneFunnelDrawGround(void);
 
 /* func_801EEE9C */
 MATCH static void BMagic_CycloneFunnelTask(void) {
-    SYS_DISPATCH_BYTE(g_BMagicCycloneFunnelTaskRoutines, SELF(PartyMember)->header.step);
+    SYS_DISPATCH_BYTE(g_BMagicCycloneFunnelTaskHandlers, SELF(PartyMember)->header.step);
     if (SELF(PartyMember)->header.flags != 0 && SELF(PartyMember)->header.step != 0) {
         func_801EF434();
         BMagic_CycloneFunnelDraw();

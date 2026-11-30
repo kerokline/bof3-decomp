@@ -285,7 +285,7 @@ MATCH void Scene_ContestOuterPart5Run(void) {
             break;
         case 4:
             g_ScenarioState.step = 5;
-            Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), 0x80);
+            Game_RequestAreaChange(AREA_ID_PLANT, TO_COORD(0x44), TO_COORD(0x21), AREA_ENTRY_MAP_LOADING);
             SND_BGMPlay(0x10, 0x64, 8);
             break;
         case 5:

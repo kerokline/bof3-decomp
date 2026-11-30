@@ -7,7 +7,7 @@ MATCH void func_801F9184(void) {
         case 0:
             g_ScenarioState.step = 1;
             SYS_SetFlag(g_SceneFlags, 0xE);
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x240000, 0x250000, 0x80);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x240000, 0x250000, AREA_ENTRY_MAP_LOADING);
             break;
 
         case 1: {
@@ -153,7 +153,7 @@ MATCH void func_801F9184(void) {
             g_ScenarioState.step = 0xD;
             g_ScriptVars[0]      = 0;
             g_ScriptVars[2]      = 1;
-            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, 0x81);
+            Game_RequestAreaChange(AREA_ID_LEGENDARY_MARINER_HUT, 0x490000, 0x90000, AREA_ENTRY_MAP_LOADING | FACING_UP);
             break;
 
         case 13: {
@@ -166,7 +166,7 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScriptVars[2]      = 1;
             g_ScenarioState.step = 0xE;
-            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, 0x83);
+            Game_RequestAreaChange(AREA_ID_BOAT_FROM_JUNK_TOWN, 0x530000, 0x1B0000, AREA_ENTRY_MAP_LOADING | FACING_RIGHT);
             break;
         }
 
@@ -391,7 +391,7 @@ MATCH void func_801F9184(void) {
             *progress            = 0;
             g_ScenarioState.step = 0x22;
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, 0x87);
+            Game_RequestAreaChange(AREA_ID_ZIG_BOAT, 0x200000, 0x2F0000, AREA_ENTRY_MAP_LOADING | FACING_LEFT);
             break;
         }
 
@@ -508,7 +508,7 @@ MATCH void func_801FA3A4(void) {
                 Scene_RequestChapterAdvance();
                 g_ScriptVars[2] = 2;
                 g_GameFlags ^= 0x16;
-                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x290000, 0x330000, 7);
+                Game_RequestAreaChange(AREA_ID_STEEL_BEACH_MAP, 0x290000, 0x330000, FACING_LEFT);
             }
             break;
     }

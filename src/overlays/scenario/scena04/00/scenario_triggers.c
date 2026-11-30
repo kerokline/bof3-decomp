@@ -221,7 +221,7 @@ MATCH void func_801F8F98(void) {
                 break;
             }
             g_GameFlags &= ~0x80;
-            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), 0x80);
+            Game_RequestAreaChange(AREA_ID_ROCKET_LANDING, TO_COORD(14), TO_COORD(16), AREA_ENTRY_MAP_LOADING);
             g_GameEntryMode      = 0;
             g_ScenarioState.step = 22;
             break;

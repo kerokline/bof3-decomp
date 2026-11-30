@@ -371,7 +371,7 @@ MATCH void func_801FD1A4(void) {
                 break;
             }
             Game_ClearScriptActive();
-            Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(25), TO_COORD(16), 0x84);
+            Game_RequestAreaChange(AREA_ID_FARM, TO_COORD(25), TO_COORD(16), AREA_ENTRY_MAP_LOADING | FACING_DOWN_RIGHT);
             SYS_SetFlag(g_SceneFlags, 0xF);
             goto reset;
         case 4:
@@ -406,7 +406,7 @@ MATCH void func_801FD1A4(void) {
             Game_ClearScriptActive();
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 3));
             SYS_SetFlag(g_SceneFlags, 0x10);
-            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD_HALF(25), TO_COORD(81), 1);
+            Game_RequestAreaChange(AREA_ID_MCNEIL_MANOR_AREA, TO_COORD_HALF(25), TO_COORD(81), FACING_UP);
         reset:
             g_ScenarioState.state_04 = 0;
             g_ScenarioState.step     = 0;

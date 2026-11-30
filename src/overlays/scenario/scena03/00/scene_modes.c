@@ -581,7 +581,7 @@ MATCH void func_801F9338(void) {
                 Char_AbilityAdd(0x97, g_CharSlot[0], 0, 0);
                 SYS_SetFlag(&g_SaveData.found_genes, 0);
                 SYS_SetFlag(g_SceneFlags, 1);
-                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), 0x86);
+                Game_RequestAreaChange(AREA_ID_WYNDIA_WORLD_MAP, TO_COORD(0x28), TO_COORD(0x35), AREA_ENTRY_MAP_LOADING | FACING_DOWN_LEFT);
                 g_GamePrevSelection  = 0x2F;
                 g_GameRequestType    = GAME_NONE;
                 g_ScenarioState.step = 5;

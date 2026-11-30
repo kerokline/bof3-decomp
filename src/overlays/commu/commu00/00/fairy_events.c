@@ -217,7 +217,7 @@ MATCH s32 Fairy_StartCommu02SceneVariant1(u8* active_ui) {
     FAIRY_VILLAGE_ACTIVE_UI = active_ui;
     g_SceneEventState.mode  = 0x17;
     Game_SetScriptActive();
-    D_801448F2 = 1;
+    g_CasinoPayoutSet = 1;
     return 0;
 }
 

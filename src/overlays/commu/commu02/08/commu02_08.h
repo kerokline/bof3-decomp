@@ -8,7 +8,7 @@
 
 extern u8 D_801457E8[][5];
 /* g_EmiOverlayHeader */
-extern u8 D_801DAAA8;
+extern u8 g_NameEntryPage;
 /* Entries of the handler tables. */
 #define COMMU02_EVENT0_STEP_COUNT       3
 #define COMMU02_EVENT0_STEP0_COUNT      2
@@ -67,7 +67,8 @@ extern Callback g_Commu02Event3Step2StepRoutines[COMMU02_EVENT3_STEP2_COUNT];
 /* D_801DAE68 */
 extern Callback g_Commu02Event3Step2Sub6StepRoutines[COMMU02_EVENT3_STEP2_SUB6_COUNT];
 extern u8       g_MenuPortraitAtlas[];
-extern u8       D_801448F2;
+/* g_CasinoPayoutSet */
+extern u8       g_CasinoPayoutSet;
 extern char     D_801D0C04[];
 extern char     D_801D0C08[];
 extern char     D_801D0C10[];
@@ -104,7 +105,8 @@ extern u8        D_801DAE88[][6];
 extern const u8* D_801DB038[];
 extern const u8* volatile D_801DB054;
 extern u8  D_801DB058[][5];
-extern s32 D_801DB07C;
+/* g_CasinoStake */
+extern s32 g_CasinoStake;
 
 /* The overlay's scratch bytes: the Numbers row, the fairy name, and the words each category already gave. */
 typedef union Commu02Scratch {
@@ -118,23 +120,37 @@ typedef union Commu02Scratch {
 
 ASSERT_SIZE(Commu02Scratch, 0x2c);
 
-extern Commu02Scratch D_801DB080;
+/* g_Commu02Scratch */
+extern Commu02Scratch g_Commu02Scratch;
 extern u8             D_801DB089[];
 /* The overlay's state byte the guarded step advances. */
 extern s8             D_801DB093;
-extern u8             D_801DB0AD;
-extern u8             D_801DB0AE;
-extern u8             D_801DB0B4;
-extern s8             D_801DB0B8;
-extern s8             D_801DB0BC;
-extern s8             D_801DB0C0;
-extern u8             D_801DB0C4;
-extern u16            D_801DB0C8;
-extern u8             D_801DB0CC;
-extern u8             D_801DB0D0;
-extern u8             D_801DB0D4;
-extern u8             D_801DB0D8;
-extern u8             D_801DB0DC;
+/* g_WordPhraseFirst */
+extern u8             g_WordPhraseFirst;
+/* g_WordPhraseSecond */
+extern u8             g_WordPhraseSecond;
+/* g_Commu02Selection */
+extern u8             g_Commu02Selection;
+/* g_Commu02ChoiceCursor */
+extern s8             g_Commu02ChoiceCursor;
+/* g_HighLowCardIndex */
+extern s8             g_HighLowCardIndex;
+/* g_HighLowLost */
+extern s8             g_HighLowLost;
+/* g_Commu02Tick */
+extern u8             g_Commu02Tick;
+/* g_Commu02HeaderMessage */
+extern u16            g_Commu02HeaderMessage;
+/* g_Commu02SavedBgm */
+extern u8             g_Commu02SavedBgm;
+/* g_NameEntryPosition */
+extern u8             g_NameEntryPosition;
+/* g_NameEntryColumn */
+extern u8             g_NameEntryColumn;
+/* g_NameEntryRow */
+extern u8             g_NameEntryRow;
+/* g_NameEntryDone */
+extern u8             g_NameEntryDone;
 extern u8             D_801F2944;
 extern u8             D_801F2945;
 extern u8             D_801F294F;
@@ -208,11 +224,11 @@ void Fairy_ApplyMemberName(void);
         if (g_GameStateIndex != GAME_REQUEST_MESSAGE) {                                        \
             bgm_offset = g_SndBGMId * 4;                                                       \
             SND_SeqStop(g_SelectionSepSlots[bgm_offset], g_SelectionSepSlots[bgm_offset + 1]); \
-            SND_BGMRequest(D_801DB0CC);                                                        \
+            SND_BGMRequest(g_Commu02SavedBgm);                                                 \
             D_801F294D += 1;                                                                   \
         }                                                                                      \
     } else if (EMI_IsReady() != 0) {                                                           \
-        SND_BGMPlay(D_801DB0CC, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);                 \
+        SND_BGMPlay(g_Commu02SavedBgm, BGM_CUE_LEVEL_DEFAULT, BGM_CUE_SHAPE_DEFAULT);          \
         step  = &g_SceneEventState.step;                                                       \
         *step = *step + 1;                                                                     \
     }

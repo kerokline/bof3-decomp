@@ -181,7 +181,7 @@ MATCH void Scene_YggdrasilMasterPart2Run(void) {
             }
             break;
         case 13:
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScenarioState.step     = 0;

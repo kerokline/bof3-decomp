@@ -162,7 +162,7 @@ MATCH void Scene_HiddenFactoryPart1Run(void) {
             break;
         case 36:
             if (g_ScriptVars[0] == 2) {
-                g_AreaDrawFlags      = 0x1F;
+                g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
                 g_ScriptVars[0]      = 0;
                 g_ScenarioState.step = 0x25;
                 Game_RequestAreaChange(AREA_ID_HIDDEN_FACTORY_ENTRANCE, 0x560000, 0x2B0000, 0x89);

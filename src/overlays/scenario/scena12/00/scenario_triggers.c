@@ -167,7 +167,7 @@ MATCH void func_801FA7DC(void) {
             g_GamePrevSelection = 0x8B;
             return;
         case 29:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x1E;
             return;
         case 30: {
@@ -442,7 +442,7 @@ MATCH void func_801FAE04(void) {
             func_8019FA28(0xBC, 0xC8000, 0xA8000, 0x95);
             break;
         case 21:
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Game_ClearScriptActive();
             g_ScriptVars[0]          = 0;
             g_ScriptVars[1]          = 0;

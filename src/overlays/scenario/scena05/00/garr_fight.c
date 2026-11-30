@@ -82,7 +82,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             g_GamePrevSelection = GAME_NONE;
             break;
         case 7:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 8;
             break;
         case 8:
@@ -148,7 +148,7 @@ MATCH void Scene_GarrFightPart1Run(void) {
             }
             break;
         case 15:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 16;
             break;
         case 16:

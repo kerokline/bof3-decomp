@@ -1149,7 +1149,7 @@ MATCH void func_801FA010(void) {
             break;
         case 23:
             if (g_GameStateIndex == 0) {
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 g_ScenarioState.step = 24;
             }
@@ -1158,7 +1158,7 @@ MATCH void func_801FA010(void) {
             if (g_SysThreads[2].state == 0) {
                 SYS_SetFlag(g_SceneFlags, 14);
                 Game_ClearScriptActive();
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 goto state_zero;
             }
             break;
@@ -1522,7 +1522,7 @@ MATCH void func_801FA98C(void) {
                 break;
             }
             D_801FE9DC           = 1;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x17;
             break;
         case 23:
@@ -1544,7 +1544,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x19;
             g_ScriptVars[0]++;
             break;
@@ -1567,7 +1567,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x1B;
             g_ScriptVars[0]++;
             break;
@@ -1590,7 +1590,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x1D;
             g_ScriptVars[0]++;
             break;
@@ -1637,7 +1637,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x21;
             g_ScriptVars[0]++;
             break;
@@ -1663,7 +1663,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             g_ScriptVars[0]++;
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 5));
             SND_SEPlay(EMI_SE_ID(SND_BANK_AREA, 0));
@@ -1797,7 +1797,7 @@ MATCH void func_801FA98C(void) {
             if (--g_ScenarioState.timer_06 != 0) {
                 break;
             }
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x2D;
             g_ScriptVars[0]++;
             break;
@@ -2004,7 +2004,7 @@ MATCH void func_801FC280(void) {
         case 20:
             if (g_SysThreads[2].state == 0) {
                 Game_ClearScriptActive();
-                g_AreaDrawFlags = 0x1F;
+                g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
                 UI_ModeSet(0xB);
                 func_801A78F8();
                 g_ScenarioState.state_04 = 0;

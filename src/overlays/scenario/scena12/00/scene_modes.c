@@ -1083,7 +1083,7 @@ MATCH void func_801F9F0C(void) {
             g_GamePrevSelection = GAME_NONE;
             break;
         case 1:
-            g_AreaDrawFlags = 0x1F;
+            g_AreaDrawFlags = AREA_DRAW_ALL_FLAGS;
             Area_ScrollStartRoute(0);
             g_ScenarioState.step = 2;
             break;
@@ -1122,7 +1122,7 @@ MATCH void func_801F9F0C(void) {
                 break;
             }
             *record_index        = 0;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 5;
             break;
         }

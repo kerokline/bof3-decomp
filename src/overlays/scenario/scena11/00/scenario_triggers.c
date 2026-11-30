@@ -33,7 +33,7 @@ MATCH void func_801F9184(void) {
         }
 
         case 2:
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 3;
             break;
 
@@ -234,7 +234,7 @@ MATCH void func_801F9184(void) {
                 break;
             }
             g_ScriptVars[0]      = 1;
-            g_AreaDrawFlags      = 0x1F;
+            g_AreaDrawFlags      = AREA_DRAW_ALL_FLAGS;
             g_ScenarioState.step = 0x12;
             break;
 

@@ -2,10 +2,6 @@
 #include "scena12_00.h"
 #include "area/map.h"
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 #include "overlays/scenario/shared/Scene_DispatchEntity.h"
 
 /* func_801F71B8 */
@@ -177,10 +173,6 @@ MATCH void Scene_RunFrame(void) {
 MATCH void func_801F7F64(void) {
     D_80146872 = 1;
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F7F78(void) {
     u8 slot;
@@ -432,10 +424,6 @@ MATCH void func_801F7F78(void) {
     D_80146872 = 2;
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* func_801F886C */
 MATCH void Scene_ModeRun(void) {
     SYS_DISPATCH_BYTE(g_SceneStateRoutines, g_ScenarioState.state_04);
@@ -492,10 +480,6 @@ MATCH void func_801F894C(void) {
 /* func_801F89FC */
 MATCH void Scene_ModeIdle_801F89FC(void) {
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 MATCH void func_801F8A04(void) {
     u8   row;
@@ -807,10 +791,6 @@ MATCH void func_801F8A04(void) {
     }
 }
 
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
-
 /* The step sequence of one scena12 scenario state. */
 MATCH void func_801F9680(void) {
     u8* state;
@@ -1090,10 +1070,6 @@ MATCH void func_801F9680(void) {
             break;
     }
 }
-
-#if BOF3_USE_ASM
-__asm__(".include \"include/match/macro.inc\"\n");
-#endif
 
 /* Word 1 of the overlay's secondary-state handler run: the step sequence of primary state 6. */
 MATCH void func_801F9F0C(void) {

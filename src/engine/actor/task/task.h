@@ -3,6 +3,7 @@
 
 #include "types.h"
 #include "psx/psyq.h"
+#include "sys/actor.h"
 /* func_8014DC08 */
 extern void Actor_SelectSprite(u32 record_index);
 /* func_8015A944 */
@@ -59,7 +60,7 @@ void Actor_PlayCueByDistance(u16 cue_id, u16 index);
 /* func_801A06D8 */
 u32  Actor_RunInteractions(void);
 /* func_801A2C10 */
-u8   Actor_TurnRandom(void* record);
+u8   Actor_TurnRandom(Actor* record);
 /* func_801A4990 */
 void Actor_SetOptionFlags(u8* script);
 void Actor_SpawnSceneActor(s8 actor_slot);

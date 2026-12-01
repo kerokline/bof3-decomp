@@ -95,10 +95,10 @@ references under `build/symbol-xrefs`.
 ## Quality
 
 `quality.py` counts, per directory and in total: matched functions still named `func_<ADDR>`, `D_`
-and `unk_` tokens, raw width casts, harmful fake helpers, bare integer literals at an enum argument (`literal_args`, roles in `ENUM_ARGS` and enum-typed prototypes), bare `do { } while (0)` blocks (`blocks`, trended), `FAKE:` notes, and bodies pasted into
+and `unk_` tokens, raw width casts, harmful fake helpers, bare integer literals at an enum argument (`literal_args`, roles in `ENUM_ARGS` and enum-typed prototypes), scalar arrays holding four or more retail addresses (`packed`), bare `do { } while (0)` blocks (`blocks`, trended), `FAKE:` notes, and bodies pasted into
 several images under one name (`pasted`, one `Name.h` is the rule) or several names (`twins`).
 `--queue` lists files worst first. `--diff BASE` compares BASE (at its merge-base with `--to`,
-default `HEAD`) with `--to` and exits 1 when `casts`, `harmful`, `literal_args` or `pasted` rose over the touched
+default `HEAD`) with `--to` and exits 1 when `casts`, `harmful`, `literal_args`, `packed` or `pasted` rose over the touched
 files, when a function holds more `D_`/`unk_` tokens (`names`), or when a named body is now
 `func_<ADDR>` (`addr`); a new `MATCH` body is exempt. `--gate` picks other metrics. A commit message
 line `Quality-Allowed: <path> <metric>` accepts one rise in one file. Old debt in an untouched file
@@ -117,7 +117,7 @@ a tree with uncommitted changes fails before any check runs. `BASE_REF` defaults
 | `check-headers` | a public header does not compile alone                                                  | compiler   |
 | `objdiff`       | a unit has no compiled object, or the objdiff project cannot be written (about 10 s)  | disc       |
 | `check-plain`   | a source does not build as plain C                                                      | compiler   |
-| `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address, duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
+| `check-tree`    | an added line has a register pin, decompiler local, stack name, task offset, m2c macro, raw address (a 7- or 8-digit hex literal inside the RAM, scratchpad or hardware ranges), duplicate prototype, wrong header guard or shared body; a prototype differs from its definition without a `sig-kept:` note; a tracked file is game data or over 1 MiB, a relative include or import, a `../` splat row, an old-style (K&R) definition, or an enum member | none |
 | `externs`       | a `.c` file gains an `extern` line                                                      | none       |
 | `check-asm`   | there are more `INCLUDE_ASM` lines than at the base ref, in total or in one image       | none       |
 | `format-check`  | C, Python, TOML or Markdown differs from the formatter                                  | none       |

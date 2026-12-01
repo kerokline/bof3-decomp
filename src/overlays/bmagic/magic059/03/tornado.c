@@ -6,6 +6,7 @@ static void BMagic_DispatchEffectModeAt5(void);
 static void func_801EF638(void);
 static void BMagic_TornadoFunnelDrawBand(s32 phase, s32 radius);
 static void BMagic_TornadoMoteDraw(void);
+static void func_801F0544(void);
 
 /* func_801EEC04 */
 MATCH static void BMagic_TornadoTask(void) {
@@ -20,15 +21,11 @@ MATCH static void BMagic_TornadoTask(void) {
 }
 
 /* func_801EED0C */
-#ifdef NON_MATCHING
-NON_MATCHING void BMagic_TornadoStart(void) {
-    u16*         palette_src;
-    u16*         palette_dest;
-    u32          i;
-    u8           slot;
-    u8           phase;
-    s32          speed;
-    PartyMember* work;
+MATCH void BMagic_TornadoStart(void) {
+    u16* palette_src;
+    u16* palette_dest;
+    u32  i;
+    s32  slot;
 
     for (i = 0; i < BMAGIC_EFFECT_COUNT; i++) {
         BMAGIC_EFFECT_SLOTS[i].header.flags = 0;
@@ -36,50 +33,45 @@ NON_MATCHING void BMagic_TornadoStart(void) {
         BMAGIC_EFFECT_SLOTS[i].header.step  = 0;
     }
     SELF(PartyMember)->param.tick      = 0;
-    slot                               = Battle_AllocEffect(1, 0x40);
+    slot                               = Battle_AllocEffect(1, 0x40) & BYTE_MASK;
+    g_BattleEffects[slot].target.party = SELF(PartyMember);
     g_BattleEffects[slot].header.mode  = 0;
-    g_BattleEffects[slot].target.party = g_Self;
     SELF(PartyMember)->param.tick++;
 
-    i     = 0;
-    speed = 0x80;
-    for (; i < 8; i++) {
-        slot                                   = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+    for (i = 0; i < 8; i++) {
+        slot                                   = BMagic_AllocEffect() & BYTE_MASK;
+        BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
         BMAGIC_EFFECT_SLOTS[slot].arg.count    = i << 3;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 3;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
+        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0x80;
         BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0x800000;
         SELF(PartyMember)->param.tick++;
     }
-    speed = 0xC0;
-    for (i = 0, phase = 2; i < 8; i++, phase += 8) {
-        slot                                   = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+    for (i = 0; i < 8; i++) {
+        slot                                   = BMagic_AllocEffect() & BYTE_MASK;
+        BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 2;
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.count    = phase;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 2;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
-        work                                   = SELF(PartyMember);
+        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0xC0;
         BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0x400000;
-        work->param.tick++;
+        SELF(PartyMember)->param.tick++;
     }
-    speed = 0x100;
-    for (i = 0, phase = 4; i < 8; i++, phase += 8) {
-        slot                                   = BMagic_AllocEffect();
-        BMAGIC_EFFECT_SLOTS[slot].target.party = g_Self;
+    for (i = 0; i < 8; i++) {
+        slot                                   = BMagic_AllocEffect() & BYTE_MASK;
+        BMAGIC_EFFECT_SLOTS[slot].target.party = SELF(PartyMember);
         BMAGIC_EFFECT_SLOTS[slot].header.mode  = 0;
-        BMAGIC_EFFECT_SLOTS[slot].arg.count    = phase;
+        BMAGIC_EFFECT_SLOTS[slot].arg.count    = i * 8 + 4;
         BMAGIC_EFFECT_SLOTS[slot].param.tick   = 1;
-        BMAGIC_EFFECT_SLOTS[slot].work[0]      = speed;
+        BMAGIC_EFFECT_SLOTS[slot].work[0]      = 0x100;
         BMAGIC_EFFECT_SLOTS[slot].work[2]      = 0;
         SELF(PartyMember)->param.tick++;
     }
 
     i            = 0;
     palette_dest = GAME_PALETTE_MIRROR_U16 + 0xB00;
-    palette_src  = (u16*)GAME_PALETTE_STAGE + 0xB00;
+    palette_src  = GAME_PALETTE_STAGE_U16 + 0xB00;
     for (; i < 16; i++) {
         *palette_dest++ = *palette_src++ | 0x8000;
     }
@@ -101,9 +93,6 @@ NON_MATCHING void BMagic_TornadoStart(void) {
     SELF(PartyMember)->arg.work = D_801F065C[SELF(PartyMember)->facing];
     SELF(PartyMember)->header.mode++;
 }
-#else
-INCLUDE_ASM(BMagic_TornadoStart);
-#endif
 
 /* Moves the effect one step around a circle. */
 MATCH static void func_801EF118(void) {

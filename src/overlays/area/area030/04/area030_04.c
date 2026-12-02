@@ -3259,27 +3259,16 @@ MATCH static void Fishing_ShopDrawMarker(s16 x, s16 y, u8 height) {
 
 /* Draws the area-030 accessory rows: the accessory icons of every
  * slot with their count text and the frame behind them. */
-/* RESIDUAL: same size as retail; the loop pass moves panel_x + 104 out of the row loop, where
- * retail rebuilds it at each count text. */
 /* func_801D8364 */
-#ifdef NON_MATCHING
-NON_MATCHING void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
-    s16 x;
-    s16 base_y;
-    s16 bar_y;
-    s16 row_offset;
-    s32 shadow_y;
+MATCH void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     s32 slot;
     s32 row;
     s32 index;
     s32 height;
     u8  offset_y;
-    u8  y_offset;
     u8  max_count;
     u8  max_rows;
-    u8  accessory;
-    u8* cursor;
-    u8* text;
+    s32 last;
 
     UI_WindowDraw(panel_x, panel_y + 1, 139, 158, UI_WINDOW_OPEN_TOP_LEFT, g_WindowStyle);
     if (SELF(FishingState)->step_index != 0) {
@@ -3300,55 +3289,40 @@ NON_MATCHING void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
         max_count = 9;
         offset_y  = 25;
     }
-    slot       = 0;
-    row        = 0;
-    index      = 0;
-    text       = g_UITextFormatBuffer;
-    cursor     = g_InventoryIds[3];
-    x          = panel_x + 5;
-    row_offset = 0;
-    base_y     = panel_y + offset_y;
-    bar_y      = base_y;
-    shadow_y   = -2;
+    slot  = 0;
+    row   = 0;
+    index = 0;
     do {
-        accessory = *cursor;
-        if (g_Accessories[accessory].type == ITEM_TYPE_FISHING_LURE) {
+        if (g_Accessories[g_InventoryIds[3][slot]].type == ITEM_TYPE_FISHING_LURE) {
             if (row >= max_rows && index < max_count) {
                 if (*D_80145E94 == 2 && (SELF(FishingState)->counter_07 & 1) && SELF(FishingState)->cursor_10 == index) {
-                    UI_TextDraw(x, bar_y, UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[accessory]);
-                    UI_TextDraw(x, base_y + shadow_y, 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*cursor]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), UI_TEXT_DIM, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13 - 2), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
                     if (g_InventoryCounts[3][slot] >= 2) {
-                        TEXT_Format(text, D_801D0C14, g_InventoryCounts[3][slot]);
-                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 4), UI_TEXT_DIM, text);
-                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 2), 0, text);
+                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_InventoryCounts[3][slot]);
+                        UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 4), UI_TEXT_DIM, g_UITextFormatBuffer);
+                        UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 2), 0, g_UITextFormatBuffer);
                     }
                 } else {
-                    UI_TextDraw(x, bar_y, 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[*cursor]);
+                    UI_TextDraw(panel_x + 5, panel_y + offset_y + (s16)(index * 13), 0, ITEM_NAME_LENGTH, (u8*)&g_Accessories[g_InventoryIds[3][slot]]);
                     if (g_InventoryCounts[3][slot] >= 2) {
-                        TEXT_Format(text, D_801D0C14, g_InventoryCounts[3][slot]);
-                        UI_TextDrawGlyphString(panel_x + 104, base_y + (row_offset + 4), 0, text);
+                        TEXT_Format(g_UITextFormatBuffer, D_801D0C14, g_InventoryCounts[3][slot]);
+                        UI_TextDrawGlyphString(panel_x + 104, panel_y + offset_y + (s16)(index * 13 + 4), 0, g_UITextFormatBuffer);
                     }
                 }
                 if (SELF(FishingState)->cursor_10 == index) {
                     SELF(FishingState)->y_38.slot.slot = slot;
                 }
-                bar_y += 13;
-                row_offset += 13;
-                shadow_y += 13;
                 index++;
             }
             row++;
         }
         slot++;
-        cursor++;
     } while (slot < 128);
-    SELF(FishingState)->unk_1C = row - 1;
+    last                       = row - 1;
+    SELF(FishingState)->unk_1C = last;
     if (SELF(FishingState)->cursor_10 >= index) {
-        if (row - 1 != 0 && index != 0) {
-            SELF(FishingState)->cursor_10 = index - 1;
-        } else {
-            SELF(FishingState)->cursor_10 = 0;
-        }
+        SELF(FishingState)->cursor_10 = (last != 0 && index != 0) ? (index - 1) : 0;
     }
     Fishing_ShopDrawListHeader(panel_x, panel_y);
     slot  = 0;
@@ -3361,25 +3335,22 @@ NON_MATCHING void Fishing_ShopDrawLureList(s16 panel_x, s16 panel_y) {
     } while (slot < 128);
     if (index < 10) {
         height   = 114;
-        y_offset = 28;
+        offset_y = 28;
     } else {
         index -= 9;
         height   = 114 - index * 6;
-        y_offset = SELF(FishingState)->y_38.slot.low.pos_low * 6 + 28;
+        offset_y = (u16)SELF(FishingState)->y_38.slot.low.pos_low * 6 + 28;
         if (SELF(FishingState)->step_index != 0) {
             if (SELF(FishingState)->counter_08 != 0) {
-                y_offset += SELF(FishingState)->step_index * 2;
+                offset_y += SELF(FishingState)->step_index * 2;
             } else {
-                y_offset -= SELF(FishingState)->step_index * 2;
+                offset_y -= SELF(FishingState)->step_index * 2;
             }
         }
     }
-    Fishing_ShopDrawMarker(panel_x + 128, panel_y + y_offset, height & 0xFE);
+    Fishing_ShopDrawMarker(panel_x + 128, panel_y + offset_y, height & 0xFE);
     UI_TextDraw(panel_x + 55, panel_y + 7, 0, 4, (u8*)&D_801E21D0);
 }
-#else
-INCLUDE_ASM(Fishing_ShopDrawLureList);
-#endif
 
 /* Draws the equipment column of the area030 status screen: the two equipment
  * rows' icons and names and the guide message. */

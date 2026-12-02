@@ -6674,16 +6674,13 @@ MATCH static void Fishing_MoveFish(void) {
 
 /* Reflects the work velocity off the play-field bounds. */
 /* func_801E03F8 */
-#ifdef NON_MATCHING
-NON_MATCHING void Fishing_FishStepHeading(void) {
+MATCH void Fishing_FishStepHeading(void) {
     s32 row_offset;
+    s32 base;
     s32 face_offset;
     s32 upper_limit;
     s32 lower_limit;
-    s32 value;
     s32 index;
-    s32 vx;
-    s32 vy;
     s32 pos_x;
     s32 pos_y;
     u8  direction;
@@ -6704,9 +6701,9 @@ NON_MATCHING void Fishing_FishStepHeading(void) {
         SELF(FishingState)->pos_x = -SELF(FishingState)->pos_x;
     }
     row_offset  = FISHING_ROW->fish_row * TO_COORD(12);
+    base        = TO_COORD(62) - row_offset;
     face_offset = D_801E2AD3[SELF(FishingState)->cue_index * sizeof(FishingSceneCue)] * TO_COORD(15);
-    upper_limit = TO_COORD(62) - row_offset;
-    upper_limit += face_offset;
+    upper_limit = base + face_offset;
     lower_limit = TO_COORD(50) - face_offset - row_offset;
     upper_limit = upper_limit >= TO_COORD(26) ? (upper_limit > TO_COORD(62) ? TO_COORD(62) : upper_limit) : TO_COORD(26);
     lower_limit = lower_limit >= TO_COORD(17) ? (lower_limit > TO_COORD(50) ? TO_COORD(50) : lower_limit) : TO_COORD(17);
@@ -6721,32 +6718,21 @@ NON_MATCHING void Fishing_FishStepHeading(void) {
         }
     }
     for (index = 0; index < 8; index++) {
-        vx    = g_FacingOffsets[index].x;
-        value = vx;
-        if (value < 0) {
-            value = -value;
+        lower_limit = g_FacingOffsets[index].x;
+        if (ABS(lower_limit) < 0x401) {
+            lower_limit = lower_limit * 2;
         }
-        if (value < 0x401) {
-            vx = vx * 2;
+        upper_limit = g_FacingOffsets[index].y;
+        if (ABS(upper_limit) < 0x401) {
+            upper_limit = upper_limit * 2;
         }
-        vy    = g_FacingOffsets[index].y;
-        value = vy;
-        if (value < 0) {
-            value = -value;
-        }
-        if (value < 0x401) {
-            vy = vy * 2;
-        }
-        if (SELF(FishingState)->pos_x != vx || SELF(FishingState)->cursor_10 != vy) {
+        if (SELF(FishingState)->pos_x != lower_limit || SELF(FishingState)->cursor_10 != upper_limit) {
             continue;
         }
         break;
     }
     SELF(FishingState)->counter_08 = index;
 }
-#else
-INCLUDE_ASM(Fishing_FishStepHeading);
-#endif
 
 /* Reports whether the first AREA030 entry is available to the work
  * slot: an entry in state 4 with a blank character index and area state 3

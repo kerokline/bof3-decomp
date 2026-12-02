@@ -23,34 +23,32 @@ MATCH void Area_SceneInit(void) {
     work->header.mode                      = work->header.mode + 1;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_80167428(void) {
+MATCH void func_80167428(void) {
     PartyMember* player;
-    Actor*       work;
     s32          dx;
     s32          dy;
     s32*         px;
     s32*         py;
     u16*         substate;
     u8           steps;
-    s32          x;
     s16          rise;
+    u8           flag;
 
     if (g_PadStates[0].pressed & PADstart) {
         px                = &g_AreaScrollTargetX;
         g_AreaCameraSpeed = 0x20;
         player            = g_Game.current;
+        dx                = abs(*px - player->pos.x.fixed);
         py                = &g_AreaScrollTargetY;
-        x                 = player->pos.x.fixed;
-        dx                = abs(*px - x);
         dy                = abs(*py - player->pos.y.fixed);
-        *px               = x;
+        *px               = player->pos.x.fixed;
         *py               = player->pos.y.fixed;
         if (dx < dy) {
             dx = dy;
         }
-        steps = dx >> 13;
-        rise  = player->pos.z.part.integer - g_AreaCameraHeight;
+        steps = (u32)dx >> 13;
+        rise  = player->pos.z.part.integer;
+        rise -= g_AreaCameraHeight;
         if (steps != 0) {
             g_AreaCameraHeightDelta = rise / steps;
         } else {
@@ -71,35 +69,51 @@ NON_MATCHING void func_80167428(void) {
     }
     if (!(Game_GetInput() & BYTE_MASK)) {
         g_Game.current->u.field.counter.unsigned_value = 3;
-        work                                           = SELF(Actor);
-        work->timer                                    = 0;
-        work->vel.x                                    = 0;
-        work->vel.y                                    = 0;
-        work->vel.z                                    = 0;
-        g_AreaCameraSpeed                              = 0;
-        g_AreaCameraHeightDelta                        = 0;
-        SELF(Actor)->header.mode                       = 1;
+        {
+            Actor* w = SELF(Actor);
+            w->timer = 0;
+            w->vel.x = 0;
+            w->vel.y = 0;
+            w->vel.z = 0;
+        }
+        g_AreaCameraSpeed        = 0;
+        g_AreaCameraHeightDelta  = 0;
+        SELF(Actor)->header.mode = 1;
         return;
     }
     if (!func_801B0E44()) {
-        work = SELF(Actor);
-        dx   = abs(g_Game.members[0].pos.x.fixed - (work->pos.x.fixed + g_FacingStepOffsets[work->direction].x));
-        dy   = abs(g_Game.members[0].pos.y.fixed - (work->pos.y.fixed + g_FacingStepOffsets[work->direction].y));
+        {
+            Actor* a = SELF(Actor);
+            dx       = abs(g_Game.members[0].pos.x.fixed - (a->pos.x.fixed + g_FacingStepOffsets[a->direction].x));
+            dy       = abs(g_Game.members[0].pos.y.fixed - (a->pos.y.fixed + g_FacingStepOffsets[a->direction].y));
+        }
         if (dx > TO_COORD(6) || dy > TO_COORD(6) || g_GameStateIndex == GAME_REQUEST_AREA_CHANGE) {
-            work                     = SELF(Actor);
-            work->timer              = 0;
-            work->vel.x              = 0;
-            work->vel.y              = 0;
-            work->vel.z              = 0;
+            {
+                Actor* w = SELF(Actor);
+                w->timer = 0;
+                w->vel.x = 0;
+                w->vel.y = 0;
+                w->vel.z = 0;
+            }
             g_AreaCameraSpeed        = 0;
             g_AreaCameraHeightDelta  = 0;
             SELF(Actor)->header.mode = 1;
         } else {
-            if ((D_8014625C & g_InputMasks[FIELD_INPUT_RUN]) ? g_AutoRun ^ 1 : g_AutoRun) {
-                g_Game.current->u.field.counter.unsigned_value = 4;
+            flag = g_AutoRun;
+            if (D_8014625C & g_InputMasks[FIELD_INPUT_RUN]) {
+                if ((flag ^ 1) == 0) {
+                    goto walk_speed;
+                }
             } else {
-                g_Game.current->u.field.counter.unsigned_value = 3;
+                if (flag == 0) {
+                    goto walk_speed;
+                }
             }
+            g_Game.current->u.field.counter.unsigned_value = 4;
+            goto walk_done;
+        walk_speed:
+            g_Game.current->u.field.counter.unsigned_value = 3;
+        walk_done:
             Area_RunWalk();
             func_801C4C48();
             SELF(Actor)->timer--;
@@ -114,9 +128,6 @@ NON_MATCHING void func_80167428(void) {
     g_GameStateIndex = GAME_REQUEST_SCENE_CAMERA;
     g_AreaWalkFlags &= 0x1F;
 }
-#else
-INCLUDE_ASM(func_80167428);
-#endif
 
 #define AREA_SCENE_TIMER_EXPIRED Area_SceneReset
 

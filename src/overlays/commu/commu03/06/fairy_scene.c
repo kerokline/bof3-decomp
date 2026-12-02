@@ -155,11 +155,10 @@ MATCH void Fairy_SlideOutMusicRoom(void) {
 
 #include "overlays/commu/shared/Fairy_EndCommuScene.h"
 
-#ifdef NON_MATCHING
 /* Draws the fairy's leave-taking screen: the cue's text in the two windows, the
  * volume labels and the left and right volume bars. */
 /* func_801D1250 */
-NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
+MATCH void Fairy_DrawMusicRoom(s16 x, s16 y) {
     s16       vol_l;
     s16       vol_r;
     s32       i;
@@ -213,20 +212,19 @@ NON_MATCHING void Fairy_DrawMusicRoom(s16 x, s16 y) {
         prim->u1            = 0x9C;
         prim->v1 = prim->v0 = 0xD8;
         prim->clut          = getClut(176, 480);
-        prim->u2            = prim->u0;
-        prim->x3            = prim->x1;
-        prim->u3            = prim->u1;
+        prim->x2            = prim->x0;
+        prim->y2            = prim->y0 + 4;
+        prim->y3            = prim->y2;
         setRGB0(prim, 0x80, 0x80, 0x80);
-        prim->x2 = prim->x0;
-        prim->v3 = prim->v2 = prim->v0 + 8;
-        prim->y3 = prim->y2 = prim->y0 + 4;
-        prim->tpage         = getTPage(0, 0, 960, 0);
+        prim->u2    = prim->u0;
+        prim->u3    = prim->u1;
+        prim->v2    = prim->v0 + 8;
+        prim->v3    = prim->v2;
+        prim->x3    = prim->x1;
+        prim->tpage = getTPage(0, 0, 960, 0);
         GFX_AddPrim(GFX_LAYER_UI, sizeof(POLY_FT4));
     }
 }
-#else
-INCLUDE_ASM(Fairy_DrawMusicRoom);
-#endif
 
 /* func_801D1714 */
 MATCH static void Fairy_DrawFontText(s16 x, s16 y, u32 clut, u8* text) {

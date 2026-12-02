@@ -488,79 +488,59 @@ MATCH static void func_801F81F4(u16 value) {
     D_801FE9EC[0] = value;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
+MATCH void func_801F823C(s16 x, s16 y, s16 height, s16 width) {
     POLY_GT4* prim;
     s16       row;
     s32       half;
     s32       skew;
-    s16       top;
     u8        i;
-    u8        h;
 
     row = height - 1;
     for (i = 0; i < height * 2; i++) {
-        h    = height;
         half = SquareRoot0(height * height - row * row);
         skew = (width * rsin(D_801FE9EC[i])) >> 12;
         prim = (POLY_GT4*)g_GfxPrimCursor;
         row--;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
-        top      = i + (y - height);
-        prim->x2 = prim->x0 = x - half + skew;
-        prim->y1 = prim->y0 = top;
-        prim->x3 = prim->x1 = x - half + skew + half;
-        prim->y3 = prim->y2 = top + 1;
-        prim->u2 = prim->u0 = 0x40 - half;
-        prim->u3 = prim->u1 = 0x40;
-        prim->v1 = prim->v0 = i - (h - 0x40);
-        prim->v3 = prim->v2 = i + 0x40 - h + 1;
-        prim->tpage         = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
-        prim->g0            = 0x40;
-        prim->r0            = 0x40;
-        prim->b0            = 0x80;
-        prim->b1            = 0x60;
-        prim->g1            = 0x60;
-        prim->r1            = 0x60;
-        prim->g2            = 0x40;
-        prim->r2            = 0x40;
-        prim->b2            = 0x80;
-        prim->b3            = 0x60;
-        prim->g3            = 0x60;
-        prim->r3            = 0x60;
+        setXYWH(prim, x - half + skew, i + (y - height), half, 1);
+        setUV4(prim, 0x40 - half, i - (height - 0x40), 0x40, i - (height - 0x40), 0x40 - half, i + 0x40 - height + 1, 0x40, i + 0x40 - height + 1);
+        prim->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
+        prim->g0    = 0x40;
+        prim->r0    = 0x40;
+        prim->b0    = 0x80;
+        prim->b1    = 0x60;
+        prim->g1    = 0x60;
+        prim->r1    = 0x60;
+        prim->g2    = 0x40;
+        prim->r2    = 0x40;
+        prim->b2    = 0x80;
+        prim->b3    = 0x60;
+        prim->g3    = 0x60;
+        prim->r3    = 0x60;
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_GT4));
 
         prim = (POLY_GT4*)g_GfxPrimCursor;
         SetPolyGT4(prim);
         SetSemiTrans(prim, 0);
-        prim->y1 = prim->y0 = top;
-        prim->y3 = prim->y2 = top + 1;
-        prim->u2 = prim->u0 = 0;
-        prim->x2 = prim->x0 = x + skew;
-        prim->x3 = prim->x1 = x + skew + half;
-        prim->v1 = prim->v0 = i + 0x40 - h - 0x80;
-        prim->u3 = prim->u1 = half;
-        prim->v3 = prim->v2 = i + 0x40 - h - 0x7F;
-        prim->tpage         = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
-        prim->b0            = 0x60;
-        prim->g0            = 0x60;
-        prim->r0            = 0x60;
-        prim->r1            = 0x80;
-        prim->b1            = 0x40;
-        prim->g1            = 0x40;
-        prim->b2            = 0x60;
-        prim->g2            = 0x60;
-        prim->r2            = 0x60;
-        prim->r3            = 0x80;
-        prim->b3            = 0x40;
-        prim->g3            = 0x40;
+        setXYWH(prim, x + skew, i + (y - height), half, 1);
+        setUV4(prim, 0, i + 0x40 - height - 0x80, half, i + 0x40 - height - 0x80, 0, i + 0x40 - height - 0x7F, half, i + 0x40 - height - 0x7F);
+        prim->tpage = GetTPage(TPAGE_DEPTH_15BIT, TPAGE_ABR_HALF, 0x340, 0x100);
+        prim->b0    = 0x60;
+        prim->g0    = 0x60;
+        prim->r0    = 0x60;
+        prim->r1    = 0x80;
+        prim->b1    = 0x40;
+        prim->g1    = 0x40;
+        prim->b2    = 0x60;
+        prim->g2    = 0x60;
+        prim->r2    = 0x60;
+        prim->r3    = 0x80;
+        prim->b3    = 0x40;
+        prim->g3    = 0x40;
         GFX_AddPrim(GFX_LAYER_EFFECT_FRONT, sizeof(POLY_GT4));
     }
 }
-#else
-INCLUDE_ASM(func_801F823C);
-#endif
 
 MATCH static void func_801F8534(void) {
     s32     point[3];

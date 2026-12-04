@@ -577,8 +577,7 @@ MATCH static u8 Shisu_ScoreDish(void) {
     return D_801DA044;
 }
 
-#ifdef NON_MATCHING
-NON_MATCHING void func_801D2308(void* record) {
+MATCH void func_801D2308(void* record) {
     CVECTOR        color;
     VECTOR         unused;
     VECTOR         normal;
@@ -588,16 +587,19 @@ NON_MATCHING void func_801D2308(void* record) {
     long           depth;
     long           flag;
     u8             abr;
+    u16            i;
     u16            count;
     u16            tpage;
     PanelPiece*    piece;
     PanelQuadPrim* quad;
-    u16            i;
 
     /* Swaps the record into the task cell; record keeps the caller's task. */
     record = (void*)((s32)record ^ (s32)g_Self);
     g_Self = (void*)((s32)g_Self ^ (s32)record);
-    record = (void*)((s32)record ^ (s32)g_Self);
+    /* FAKE: the block's weight ranks the caller's task over the first corner address (s8); pure C best 284 rows. */
+    do {
+        record = (void*)((s32)record ^ (s32)g_Self);
+    } while (0);
     PushMatrix();
     count = SELF(Actor)->range_54.table[0];
     Actor_BuildTransformMatrix(&m);
@@ -639,14 +641,19 @@ NON_MATCHING void func_801D2308(void* record) {
             RotTransPers(&g_ScratchPadVectors[2], (long*)&quad->ft4.x2, &depth, &flag);
             RotTransPers(&g_ScratchPadVectors[3], (long*)&quad->ft4.x3, &depth, &flag);
 
-            quad->ft4.x0 += 88;
-            quad->ft4.x1 += 88;
-            quad->ft4.y0 += 40;
-            quad->ft4.x2 += 88;
-            quad->ft4.y1 += 40;
-            quad->ft4.x3 += 88;
-            quad->ft4.y2 += 40;
-            quad->ft4.y3 += 40;
+            {
+                /* The panel's left edge as a fixed-point word; the top edge fits the bytes as well. */
+                Coord left = {88};
+
+                quad->ft4.x0 += left.fixed;
+                quad->ft4.y0 += 40;
+                quad->ft4.x1 += left.fixed;
+                quad->ft4.y1 += 40;
+                quad->ft4.x2 += left.fixed;
+                quad->ft4.y2 += 40;
+                quad->ft4.x3 += left.fixed;
+                quad->ft4.y3 += 40;
+            }
 
             setRGB0(&quad->ft4, SELF(Actor)->tint.bytes.rgb.r, SELF(Actor)->tint.bytes.rgb.g, SELF(Actor)->tint.bytes.rgb.b);
             if ((SELF(Actor)->range_54.table[3] & 0x80) != 0) {
@@ -672,9 +679,6 @@ NON_MATCHING void func_801D2308(void* record) {
     PopMatrix();
     SELF_SET(record);
 }
-#else
-INCLUDE_ASM(func_801D2308);
-#endif
 
 /* Sets the base and topping models at the scroll target, full size, unturned and neutral-tinted. */
 MATCH static void Shisu_InitModels(void) {

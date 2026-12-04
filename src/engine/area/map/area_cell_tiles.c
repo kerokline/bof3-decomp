@@ -656,8 +656,8 @@ NON_MATCHING void func_8015642C(u8* obj, s32 x, s32 y) {
                 g_ScratchPadVectors[j].vx = ((u16(*)[6])D_8017F7A8)[index][part * 2 + (j >> 1)] + *(s32*)(g_ScratchPad.cells.bytes);
                 g_ScratchPadVectors[j].vy = ((u16(*)[6])D_8017F814)[index][part * 2 + (j >> 1)] + g_ScratchPad.cells.words[1];
             }
-            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&prim[1].x0,
-                          (s32*)&prim[1].x1, &depth, &flag);
+            RotTransPers4(&g_ScratchPadVectors[0], &g_ScratchPadVectors[1], &g_ScratchPadVectors[2], &g_ScratchPadVectors[3], (s32*)&prim[0].x0, (s32*)&prim[0].x1, (s32*)&p->x0,
+                          (s32*)&p->x1, &depth, &flag);
         }
     }
 }

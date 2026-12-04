@@ -185,6 +185,7 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     LINE_F2*      line;
     s32           index;
     u8            icon;
+    s32           text_left;
 
     table = *(MenuPanelRows*)&D_801D0E28;
     /* Retail copies the unused attribute tail and sizes its frame with it. */
@@ -195,7 +196,8 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_MessageSpeed)[2]);
     icon = *row;
     row++;
-    UI_TextDraw(x + 32 - icon * 4, y + 1, 0, 6, row);
+    text_left = x + 32;
+    UI_TextDraw(text_left - icon * 4, y + 1, 0, 6, row);
     /* FAKE: block boundary keeps the auto-run read relative to the window-style base; pure C best 139 rows. */
     FAKE_ORDER_FENCE();
     if (index != 1) {

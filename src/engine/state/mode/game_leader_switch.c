@@ -194,6 +194,7 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     u8           saved;
     s32*         px;
     s32*         py;
+    Character*   src;
 
     saved = g_GameState->status.field.flags.unsigned_value;
     if (g_Game.members[1].header.mode == 3) {
@@ -214,7 +215,9 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
             if (g_GameState->status.field.flags.unsigned_value & 1) {
                 SELF(PartyMember)->unk_29 = 4;
             }
-            g_GameState->chr             = g_Characters[g_CharSlot[g_GameState->chr.character_id]];
+            src                          = g_Characters;
+            src                         += g_CharSlot[g_GameState->chr.character_id];
+            g_GameState->chr             = *src;
             g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
             g_PartyFieldOrder[i]         = g_GameState->chr.character_id;
             if (i != 0) {

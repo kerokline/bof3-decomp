@@ -192,8 +192,6 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
     s16          rise;
     s32          divisor;
     u8           saved;
-    s32*         px;
-    s32*         py;
     Character*   src;
 
     saved = g_GameState->status.field.flags.unsigned_value;
@@ -226,15 +224,19 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
                 SELF(PartyMember)->unk_5C = 1;
                 SELF(PartyMember)->facing = g_Game.members[0].facing ^ 4;
             }
-            if (!(g_Game.members[0].status.field.flags.unsigned_value & 1) && i != 0) {
-                index  = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
-                ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15), g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
-                                       SELF(PartyMember)->facing, SELF(PartyMember)->speed);
-                placed = (ok & BYTE_MASK) ? func_801B1C18(((s32*)&D_1F800008)[0], ((s32*)&D_1F800008)[1], SELF(PartyMember)->speed) : 0;
-                if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
-                    goto found;
+            if (!(g_Game.members[0].status.field.flags.unsigned_value & 1)) {
+                if (i != 0) {
+                    index  = (i - 1) * 2 + SELF(PartyMember)->facing * 4;
+                    ok     = func_801B1B2C(g_Game.members[0].pos.x.fixed + (s_EntityPlacementOffsets[index] << 15), g_Game.members[0].pos.y.fixed + (s_EntityPlacementOffsets[index + 1] << 15),
+                                           SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                    placed = (ok & BYTE_MASK) ? func_801B1C18(((s32*)&D_1F800008)[0], ((s32*)&D_1F800008)[1], SELF(PartyMember)->speed) : 0;
+                    if ((ok & BYTE_MASK) && (placed & BYTE_MASK)) {
+                        goto found;
+                    }
+                    func_801B1B2C(D_80145EC4, D_80145EC8, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
+                } else {
+                    func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
                 }
-                func_801B1B2C(D_80145EC4, D_80145EC8, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
             } else {
                 func_801B1B2C(g_Game.members[0].pos.x.fixed, g_Game.members[0].pos.y.fixed, SELF(PartyMember)->facing, SELF(PartyMember)->speed);
             }
@@ -246,16 +248,15 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
         }
     }
     SELF_SET(g_Game.members);
-    g_GameState       = g_Game.members;
-    g_AreaCameraSpeed = 0x20;
-    px                = &g_AreaScrollTargetX;
-    py                = &g_AreaScrollTargetY;
-    leader_x          = g_Game.members[0].pos.x.fixed;
-    leader_y          = g_Game.members[0].pos.y.fixed;
-    dx                = abs(*px - leader_x);
-    dy                = abs(*py - leader_y);
-    *px               = leader_x;
-    *py               = leader_y;
+    g_GameState                    = g_Game.members;
+    g_AreaCameraSpeed              = 0x20;
+    leader_x                       = g_Game.members[0].pos.x.fixed;
+    leader_y                       = g_Game.members[0].pos.y.fixed;
+    dx                             = abs(g_AreaScrollTargetCoordX.fixed - leader_x);
+    dy                             = g_AreaScrollTargetCoordY.fixed - leader_y;
+    dy                             = abs(dy);
+    g_AreaScrollTargetCoordX.fixed = leader_x;
+    g_AreaScrollTargetCoordY.fixed = leader_y;
     if (dx < dy) {
         dx = dy;
     }

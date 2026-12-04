@@ -1,41 +1,45 @@
 /* The target range: who can be targeted, the range steps, the palette copies and the camera. */
 #include "battle_15.h"
 
-#ifdef NON_MATCHING
-NON_MATCHING u8 Battle_CanTarget(s32 selector, u32 battler_index) {
-    BattleTargetSelection* ctx;
-    BattleTurn*            saved_record;
-    u8*                    src;
-    u8                     saved_sel;
-    u8                     sel;
+/* Makes the battler the current target, snapshots its stats and runs the selector's target test;
+ * restores the target and tells whether the test passes. */
+MATCH u8 Battle_CanTarget(s32 selector, u32 battler_index) {
+    u8*         target;
+    BattleTurn* saved_record;
+    u8          saved_target;
+    u32         index;
+    s32         is_player;
 
-    ctx          = (BattleTargetSelection*)&g_Battle.target;
-    saved_sel    = ctx->sel;
-    saved_record = (BattleTurn*)ctx->record;
-    sel          = battler_index & BYTE_MASK;
-    if (BATTLER_IS_PLAYER(sel)) {
-        ctx->sel    = battler_index;
-        ctx->record = (s16*)&g_Game.members[sel].u.turn;
-        src         = (u8*)&g_Game.members[sel].chr.stats;
+    target    = &g_Battle.target;
+    index     = battler_index & BYTE_MASK;
+    is_player = BATTLER_IS_PLAYER(index);
+    /* FAKE: block boundary keeps the target record relative to the target base; pure C best 83 rows. */
+    FAKE_ORDER_FENCE();
+    saved_target = *target;
+    saved_record = g_Battle.target_record;
+    if (is_player) {
+        g_Battle.target             = battler_index;
+        g_Battle.target_record      = &g_Game.members[index].u.turn;
+        *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)&g_Game.members[index].chr.stats;
     } else {
-        ctx->record = (s16*)&ENEMY_COMBATANT(sel).turn;
-        ctx->sel    = battler_index;
-        src         = (u8*)&ENEMY_COMBATANT(sel).stats;
+        s32 enemy;
+        u8* stats;
+
+        g_Battle.target_record      = &ENEMY_COMBATANT(index).turn;
+        enemy                       = index - BATTLE_PARTY_CHARACTERS_COUNT;
+        stats                       = (u8*)&g_BattleEnemyBattlers[enemy].stats;
+        g_Battle.target             = battler_index;
+        *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)stats;
     }
-    /* Snapshot the target's stats for the damage math. */
-    *(Cpy32u*)g_BattleCalcStats = *(Cpy32u*)src;
     if (Battle_AddAbilityStat(selector & BYTE_MASK) != 0) {
-        g_Battle.target        = saved_sel;
+        g_Battle.target        = saved_target;
         g_Battle.target_record = saved_record;
         return 0;
     }
-    g_Battle.target        = saved_sel;
+    g_Battle.target        = saved_target;
     g_Battle.target_record = saved_record;
     return 1;
 }
-#else
-INCLUDE_ASM(Battle_CanTarget);
-#endif
 
 /* Queues a 0x48 effect for the current task with the given mode, or mode 8 when the target check fails. */
 /* func_800AEEC8 */

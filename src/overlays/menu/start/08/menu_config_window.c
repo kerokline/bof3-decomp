@@ -185,29 +185,29 @@ NON_MATCHING void Menu_DrawButtonConfigRow(s32 x, s32 y, s32 row_index) {
     LINE_F2*      line;
     s32           index;
     u8            icon;
-    s32           text_left;
-    /* The integer round trip keeps the window base in one register, as retail does. */
-    u8*           window_style = (u8*)(u32)&g_WindowStyle;
 
-    table     = *(MenuPanelRows*)&D_801D0E28;
+    table = *(MenuPanelRows*)&D_801D0E28;
     /* Retail copies the unused attribute tail and sizes its frame with it. */
-    tail      = *(MenuPanelTail*)&D_801D0EA8;
-    index     = row_index & BYTE_MASK;
-    row       = table.rows[index];
-    text_left = x + 32;
-
-    UI_WindowDraw(x, y, 84, 16, 0, *window_style);
+    tail  = *(MenuPanelTail*)&D_801D0EA8;
+    index = row_index & BYTE_MASK;
+    row   = table.rows[index];
+    /* The window style and auto run read as bytes 2 and 6 of the option block the message speed heads. */
+    UI_WindowDraw(x, y, 84, 16, 0, ((u8*)&g_MessageSpeed)[2]);
     icon = *row;
     row++;
-    UI_TextDraw(text_left - icon * 4, y + 1, 0, 6, row);
+    UI_TextDraw(x + 32 - icon * 4, y + 1, 0, 6, row);
+    /* FAKE: block boundary keeps the auto-run read relative to the window-style base; pure C best 139 rows. */
+    FAKE_ORDER_FENCE();
     if (index != 1) {
         UI_MessageGetText((u8)row_index + 0xCA);
     } else {
-        UI_MessageGetText((u16)(window_style[4] == 0 ? (u8)row_index + 0xCA : 0xD0));
+        UI_MessageGetText((u16)(((u8*)&g_MessageSpeed)[6] == 0 ? (u8)row_index + 0xCA : 0xD0));
     }
 
     line = (LINE_F2*)g_GfxPrimCursor;
     SetLineF2(line);
+    /* FAKE: block boundary holds the line's x ahead of the prim link arguments. */
+    FAKE_ORDER_FENCE();
     line->x1 = x + 63;
     setXY0(line, x + 63, y + 1);
     line->y1 = y + 14;

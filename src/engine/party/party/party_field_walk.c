@@ -524,9 +524,11 @@ done:
 }
 
 /* func_801BA678 */
-#ifdef NON_MATCHING
-NON_MATCHING s32 Party_GetWalkTypeWide(void) {
+MATCH s32 Party_GetWalkTypeWide(void) {
+    s32 cell_x;
+    s32 cell_y;
     s32 near_x;
+    s32 near_y;
     s32 ahead_x;
     s32 ahead_y;
     s32 dx;
@@ -560,17 +562,21 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
             dy = D_80181B00[SELF(Actor)->direction][1];
             break;
     }
-    ahead_y = (u16)COORD_INT(SELF(Actor)->pos.y) + dy;
     ahead_x = (u16)COORD_INT(SELF(Actor)->pos.x) + dx;
-    near_x  = COORD_INT(SELF(Actor)->pos.x);
-    if (D_80181B00[SELF(Actor)->direction][0] == 1) {
-        near_x++;
-    }
-    if (D_80181B00[SELF(Actor)->direction][1] == 1) {
-        Area_FillWideWalkCells(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y) + 1);
+    ahead_y = (u16)COORD_INT(SELF(Actor)->pos.y) + dy;
+    cell_x  = COORD_INT(SELF(Actor)->pos.x);
+    if (D_80181B00[SELF(Actor)->direction][0] != 1) {
+        near_x = cell_x;
     } else {
-        Area_FillWideWalkCells(ahead_x, ahead_y, near_x, COORD_INT(SELF(Actor)->pos.y));
+        near_x = cell_x + 1;
     }
+    cell_y = COORD_INT(SELF(Actor)->pos.y);
+    if (D_80181B00[SELF(Actor)->direction][1] != 1) {
+        near_y = cell_y;
+    } else {
+        near_y = cell_y + 1;
+    }
+    Area_FillWideWalkCells(ahead_x, ahead_y, near_x, near_y);
 
     dir = SELF(Actor)->direction;
     if (!(dir & 1)) {
@@ -584,11 +590,11 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
                     return 6;
                 }
                 if (g_ScratchPad.cells.bytes[9] == 0x70) {
-                    Actor_SnapFacing(4, 6, 5);
+                    Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                     return 7;
                 }
                 if (cell == 0x70) {
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                     return 7;
                 }
                 if (func_801BB1B8() & BYTE_MASK) {
@@ -602,12 +608,12 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
                 }
                 if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
-                    Actor_SnapFacing(4, 6, 5);
+                    Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                     return (u8)func_801BB7B0(9);
                 }
                 if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                     return (u8)func_801BB7B0(10);
                 }
                 Area_WalkTurnFromHighStep(ahead_x, ahead_y);
@@ -618,11 +624,11 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
                 return 6;
             }
             if (cell == 0x10 || cell == 0x20) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
                 if (!(SELF(Actor)->direction & 1)) {
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                 }
                 return (u8)func_801BB7B0(8);
             }
@@ -631,13 +637,13 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
             }
             probe = ahead_x;
             if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) & BYTE_MASK) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             if (SELF(Actor)->direction & 1) {
                 return 3;
             }
             if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) & BYTE_MASK) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return 3;
         }
@@ -646,11 +652,11 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
             return 6;
         }
         if (cell == 0x10 || cell == 0x20) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
             if (!(SELF(Actor)->direction & 1)) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return (u8)func_801BB7B0(8);
         }
@@ -659,13 +665,13 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
         }
         probe = ahead_y;
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         if (SELF(Actor)->direction & 1) {
             return 3;
         }
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         return 3;
     }
@@ -789,9 +795,6 @@ NON_MATCHING s32 Party_GetWalkTypeWide(void) {
     }
     return 3;
 }
-#else
-INCLUDE_ASM(Party_GetWalkTypeWide);
-#endif
 
 /* The retail code never reads $a0; the caller's argument is a leftover register value kept in the prototype. */
 MATCH static bool func_801BB1B8(void) {

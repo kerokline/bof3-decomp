@@ -384,8 +384,8 @@ MATCH static void Master_SetNameVariable(u32 entry) {
 /* Queued-skill name copy buffer and its pending flag. */
 
 /* func_801D3A24 */
-#ifdef NON_MATCHING
-NON_MATCHING void Master_LessonGrant(void) {
+/* The learned-ability bits (g_LearnedAbilities) are read as g_SaveData bytes 0x6A8.. so their base relates to the selection's address. */
+MATCH void Master_LessonGrant(void) {
     s32 rec;
     u8  chr_master;
     u8  diff;
@@ -393,16 +393,14 @@ NON_MATCHING void Master_LessonGrant(void) {
     s32 i;
     u8  skill;
     s32 k;
-    u8* sel;
 
     done = 0;
     if (g_GameStateIndex == GAME_REQUEST_MESSAGE) {
         return;
     }
-    sel        = &g_SceneEventSelection;
     rec        = g_Game.members[g_MenuMasterCursor].character_index;
     chr_master = g_Characters[rec].master_id;
-    if (chr_master == *sel) {
+    if (chr_master == g_SaveData.scene_event.selection) {
         diff = g_Characters[rec].level - g_Characters[rec].master_level;
         switch (chr_master) {
             case MASTER_BAIS:
@@ -414,9 +412,9 @@ NON_MATCHING void Master_LessonGrant(void) {
                 break;
             case MASTER_LANG:
                 if (diff >= 3) {
-                    if (SYS_TestFlag(sel + 0x63B, 0x6C) == 0) {
+                    if (SYS_TestFlag(g_SaveData.scene_event_flags, 0x6C) == 0) {
                         if (Item_Add(ITEM_CATEGORY_ACCESSORY, ACCESSORY_CUPIDS_LYRE, 1, 0) & BYTE_MASK) {
-                            SYS_SetFlag(sel + 0x63B, 0x6C);
+                            SYS_SetFlag(g_SaveData.scene_event_flags, 0x6C);
                             Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
                             done = 1;
                         }
@@ -439,37 +437,33 @@ NON_MATCHING void Master_LessonGrant(void) {
                 break;
             default:
                 for (i = 0; i < MASTER_SKILL_COUNT; i++) {
-                    if (diff < g_MenuMasterSkills[*sel][i].level) {
+                    if (diff < g_MenuMasterSkills[g_SaveData.scene_event.selection][i].level) {
                         continue;
                     }
-                    skill = g_MenuMasterSkills[*sel][i].ability;
-                    if (BIT_ARRAY_TEST(g_LearnedAbilities, skill)) {
+                    skill = g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability;
+                    if (BIT_ARRAY_TEST((u32*)&g_SaveData.unk_688[0x20], skill)) {
                         continue;
                     }
                     if (!(Char_AbilityAdd(skill, g_Game.members[g_MenuMasterCursor].character_index, 0, 0) & 0xFF)) {
                         continue;
                     }
                     Master_SetNameVariable(g_Game.members[g_MenuMasterCursor].character_index);
-                    for (k = 0; k < 12; k++) {
-                        D_801490F8[k] = ((const u8*)(g_Abilities))[g_MenuMasterSkills[*sel][i].ability * 0x14 + k];
+                    for (k = 0; k < ABILITY_NAME_LENGTH; k++) {
+                        D_801490F8[k] = g_Abilities[g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability].name[k];
                     }
                     done       = 1;
                     D_80149104 = 0;
-                    skill      = g_MenuMasterSkills[*sel][i].ability;
-                    BIT_ARRAY_SET(g_LearnedAbilities, skill);
+                    BIT_ARRAY_SET((u32*)&g_SaveData.unk_688[0x20], g_MenuMasterSkills[g_SaveData.scene_event.selection][i].ability);
                     break;
                 }
                 break;
         }
     }
     if (done) {
-        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[*sel] + MASTER_MESSAGE_SKILL_LEARNED));
+        MESSAGE_START_WAIT((s16)(g_MenuMasterMessageIds[g_SaveData.scene_event.selection] + MASTER_MESSAGE_SKILL_LEARNED));
     }
     g_MenuMasterSubStep += 1;
 }
-#else
-INCLUDE_ASM(Master_LessonGrant);
-#endif
 
 /* Panel-lock flag owned by the main executable. */
 

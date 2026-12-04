@@ -590,11 +590,11 @@ MATCH s32 Party_GetWalkTypeWide(void) {
                     return 6;
                 }
                 if (g_ScratchPad.cells.bytes[9] == 0x70) {
-                    Actor_SnapFacing(4, 6, 5);
+                    Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                     return 7;
                 }
                 if (cell == 0x70) {
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                     return 7;
                 }
                 if (func_801BB1B8() & BYTE_MASK) {
@@ -608,12 +608,12 @@ MATCH s32 Party_GetWalkTypeWide(void) {
                 }
                 if ((g_ScratchPad.cells.bytes[9] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
-                    Actor_SnapFacing(4, 6, 5);
+                    Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
                     return (u8)func_801BB7B0(9);
                 }
                 if ((g_ScratchPad.cells.bytes[10] & 0xF0) == 0xA0) {
                     SELF(Actor)->direction = facing;
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                     return (u8)func_801BB7B0(10);
                 }
                 Area_WalkTurnFromHighStep(ahead_x, ahead_y);
@@ -624,11 +624,11 @@ MATCH s32 Party_GetWalkTypeWide(void) {
                 return 6;
             }
             if (cell == 0x10 || cell == 0x20) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
                 if (!(SELF(Actor)->direction & 1)) {
-                    Actor_SnapFacing(2, 4, 3);
+                    Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
                 }
                 return (u8)func_801BB7B0(8);
             }
@@ -637,13 +637,13 @@ MATCH s32 Party_GetWalkTypeWide(void) {
             }
             probe = ahead_x;
             if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) + 1, 1) & BYTE_MASK) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             if (SELF(Actor)->direction & 1) {
                 return 3;
             }
             if (Area_IsStepTooHigh(probe, probe, COORD_INT(SELF(Actor)->pos.y), COORD_INT(SELF(Actor)->pos.y) - 1, 1) & BYTE_MASK) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return 3;
         }
@@ -652,11 +652,11 @@ MATCH s32 Party_GetWalkTypeWide(void) {
             return 6;
         }
         if (cell == 0x10 || cell == 0x20) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         if ((g_ScratchPad.cells.bytes[8] & 0xF0) == 0xA0) {
             if (!(SELF(Actor)->direction & 1)) {
-                Actor_SnapFacing(4, 6, 5);
+                Actor_SnapFacing(FACING_DOWN_RIGHT, FACING_DOWN_LEFT, FACING_DOWN);
             }
             return (u8)func_801BB7B0(8);
         }
@@ -665,13 +665,13 @@ MATCH s32 Party_GetWalkTypeWide(void) {
         }
         probe = ahead_y;
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) + 1, probe, probe, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         if (SELF(Actor)->direction & 1) {
             return 3;
         }
         if (Area_IsStepTooHigh(COORD_INT(SELF(Actor)->pos.x), COORD_INT(SELF(Actor)->pos.x) - 1, probe, probe, 3) & BYTE_MASK) {
-            Actor_SnapFacing(2, 4, 3);
+            Actor_SnapFacing(FACING_UP_RIGHT, FACING_DOWN_RIGHT, FACING_RIGHT);
         }
         return 3;
     }

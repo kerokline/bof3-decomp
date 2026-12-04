@@ -5797,11 +5797,13 @@ NON_MATCHING void Fishing_SpawnFish(void) {
     Actor* task;
     u8     limit;
     u8     type;
+    u8*    counts;
 
     column    = 0;
     row_index = 0;
 next_column:
-    count = COUNT_TABLE[g_GameEntryFacing * FISHING_SPAWN_COLUMNS + column];
+    counts = COUNT_TABLE;
+    count  = (counts + g_GameEntryFacing * FISHING_SPAWN_COLUMNS)[column];
     if (count > 0) {
         row_offset = row_index * FISHING_ROW_STRIDE;
     next_fish:
@@ -5821,8 +5823,12 @@ next_column:
             fish->roll_90 = roll - (limit >> 1);
             goto retry;
         }
-        masked        = (masked < (limit >> 1)) ? (limit >> 1) : roll;
-        fish->roll_90 = masked;
+        if (masked < (limit >> 1)) {
+            roll          = limit >> 1;
+            fish->roll_90 = roll;
+        } else {
+            fish->roll_90 = roll;
+        }
         ROW_VALUE     = FISH_TYPES[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE] * (ROW_ROLL * 10 / LIMIT_TABLE[SELF(Actor)->work[3] * FISHING_TYPE_STRIDE]) / 10;
         ROW_VALUE2    = ROW_VALUE;
         type          = SELF(Actor)->work[3];

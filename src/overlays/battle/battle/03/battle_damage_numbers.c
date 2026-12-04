@@ -48,7 +48,6 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
     BattleEffect* current;
     PartyMember*  source;
     s16           type;
-    u32           index;
     s32           divisor;
     u8            digits;
     u8            offset;
@@ -57,11 +56,14 @@ NON_MATCHING void Battle_StartDamageNumber(void) {
     slot   = D_801EC2E0;
     source = slot->target.party;
     if (source->slot < BATTLE_PARTY_CHARACTERS_COUNT) {
-        index                  = (source->facing * 2) + (source->unk_2C.value * 8);
-        COORD_INT(slot->pos.x) = (s8)g_BattlePanelOffsets[index] + source->screen_x.value;
+        u32 x_index;
+        u32 y_index;
+
+        x_index                = (source->facing * 2) + (source->unk_2C.value * 8);
+        COORD_INT(slot->pos.x) = (s8)g_BattlePanelOffsets[x_index] + source->screen_x.value;
         source                 = slot->target.party;
-        index                  = (source->facing * 2) + (source->unk_2C.value * 8);
-        offset                 = (g_BattlePanelOffsets + 1)[index];
+        y_index                = (source->facing * 2) + (source->unk_2C.value * 8);
+        offset                 = (g_BattlePanelOffsets + 1)[y_index];
     } else {
         type                   = source->slot - BATTLE_PARTY_CHARACTERS_COUNT;
         COORD_INT(slot->pos.x) = g_BattleEnemyBattlers[type].panel_offset_x + source->screen_x.value;

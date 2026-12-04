@@ -215,8 +215,8 @@ NON_MATCHING void Game_LeaderSwitchPlaceMembers(void) {
             if (g_GameState->status.field.flags.unsigned_value & 1) {
                 SELF(PartyMember)->unk_29 = 4;
             }
-            src                          = g_Characters;
-            src                         += g_CharSlot[g_GameState->chr.character_id];
+            src = g_Characters;
+            src += g_CharSlot[g_GameState->chr.character_id];
             g_GameState->chr             = *src;
             g_GameState->character_index = g_CharSlot[g_GameState->chr.character_id];
             g_PartyFieldOrder[i]         = g_GameState->chr.character_id;
